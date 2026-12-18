@@ -40,9 +40,10 @@ def _open(data: bytes, filename: str) -> tuple[Image.Image, list[str]]:
 def process_image(data: bytes, filename: str) -> tuple[list[PageContent], list[str]]:
     img, warnings = _open(data, filename)
     pages: list[PageContent] = []
-    frames = list(ImageSequence.Iterator(img))  # multi-page TIFFs have several frames
+    # Multi-page TIFFs have several frames. The iterator re-uses one object, so copy each frame as we go.
+    frames = [frame.copy() for frame in ImageSequence.Iterator(img)]
     for i, frame in enumerate(frames):
-        result = ocr_image(frame.copy())
+        result = ocr_image(frame)
         page_warnings = []
         if not result.text:
             page_warnings.append("OCR found no readable text.")

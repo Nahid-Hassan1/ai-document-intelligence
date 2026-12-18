@@ -1,4 +1,4 @@
-"""Spreadsheet processing: XLSX (openpyxl), XLS (xlrd) and CSV, every sheet.
+"""Spreadsheet processing: XLSX and XLS (via the Rust-based calamine reader) and CSV, every sheet.
 
 Each sheet becomes one PageContent with:
 - `rows`: the cleaned cell grid (used later for PDF-vs-Excel cross verification), and
@@ -66,11 +66,11 @@ def _sheet_page(index: int, name: str, raw_rows: list[list], total_sheets: int) 
 
 
 def _read_excel(data: bytes, filename: str, file_type: FileType) -> list[PageContent]:
-    engine = "openpyxl" if file_type == FileType.XLSX else "xlrd"
     try:
-        # header=None keeps every row (invoice sheets rarely have a clean header on row 1);
-        # openpyxl reads the cached result of formulas, which is what a person sees in Excel.
-        sheets = pd.read_excel(io.BytesIO(data), sheet_name=None, header=None, dtype=object, engine=engine)
+        # calamine reads both .xlsx and legacy .xls, is several times faster than openpyxl/xlrd on big
+        # workbooks, and returns the cached result of formulas (what a person sees in Excel).
+        # header=None keeps every row: invoice sheets rarely have a clean header on row 1.
+        sheets = pd.read_excel(io.BytesIO(data), sheet_name=None, header=None, dtype=object, engine="calamine")
     except (zipfile.BadZipFile, KeyError, ValueError, OSError, EOFError) as exc:
         raise DocumentProcessingError(
             ProcessingErrorCode.CORRUPTED_FILE, f"'{filename}' is a damaged spreadsheet and could not be opened."

@@ -68,7 +68,7 @@ def make_invoice(seed: int, *, wrong_total: bool = False, missing: tuple[str, ..
     cur = rng.choice(CURRENCIES)[0]
     inv = InvoiceTruth(
         invoice_number=f"INV-{rng.randint(2024, 2026)}-{rng.randint(1000, 9999)}",
-        invoice_date=f"2026-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d}",
+        invoice_date=f"{rng.choice([2025, 2026])}-{rng.randint(1, 11):02d}-{rng.randint(1, 28):02d}",  # always in the past
         supplier_name=rng.choice(SUPPLIERS), customer_name=rng.choice(CUSTOMERS),
         subtotal=float(subtotal), tax=float(tax), total=float(total), currency=cur, line_items=items,
     )

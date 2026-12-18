@@ -1,0 +1,17 @@
+# Document processing (Task 1)
+pypdfium2==5.15.2          # PDF text + page rendering (Apache-2.0/BSD, no AGPL)
+pypdf==7.4.1               # repair of damaged PDFs
+pytesseract==0.3.13        # wrapper for the Tesseract OCR engine (installed separately)
+opencv-python-headless==5.1.0.95  # image cleanup before OCR
+pillow==13.0.0
+numpy==2.5.5
+pandas==3.1.2
+python-calamine==0.11.0    # fast .xlsx/.xls reader
+openpyxl==3.1.5
+# AI extraction (Task 2)
+pydantic==2.14.4
+google-genai==3.11.1       # Gemini (default, free tier)
+anthropic==2.22.0          # Claude (optional)
+httpx==0.29.0              # Ollama (optional, local)
+python-dateutil==4.0.0
+RapidFuzz==4.0.1
