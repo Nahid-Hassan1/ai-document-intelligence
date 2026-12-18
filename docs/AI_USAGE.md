@@ -4,7 +4,7 @@ This project was built with an AI coding assistant (Claude, by Anthropic, via Cl
 directed and reviewed by the candidate. This file records how AI was used, as the brief asks
 (deliverable 9). The prompts the *running system* sends to its LLM are in
 [`backend/app/extraction/prompts.py`](../backend/app/extraction/prompts.py) and are explained in
-[`AI_PROMPTS.md`](AI_PROMPTS.md) (added with the documentation).
+[`AI_PROMPTS.md`](AI_PROMPTS.md).
 
 ## How AI was used
 
@@ -14,7 +14,9 @@ directed and reviewed by the candidate. This file records how AI was used, as th
 | Task 1 - processing | Wrote file-type sniffing, PDF text/OCR routing, OCR preprocessing, spreadsheet readers | Reviewed behaviour on each file type |
 | Task 2 - extraction | Wrote the extraction prompt, JSON schema, provider adapters, grounding (anti-hallucination) checks | Reviewed the "never invent values" rules |
 | Task 3 - validation | Wrote business rules and duplicate detection | Reviewed which issues are errors vs warnings |
-| Tests | Wrote the synthetic invoice generator and the test suite | Ran and reviewed results |
+| Task 4-6 - API, database, UI | Designed the schema, API, worker, search and the Next.js pages | Reviewed against the brief, checked screens |
+| Tests and evaluation | Wrote the synthetic invoice generator, test suite, labeled dataset and evaluation runner | Ran the real-model evaluation with their own API key, reviewed results |
+| Documentation | Drafted README, architecture, schema, prompts and this disclosure | Reviewed and edited |
 
 ## Development log (key prompts and decisions)
 
@@ -45,6 +47,40 @@ directed and reviewed by the candidate. This file records how AI was used, as th
    plain Python, not LLM calls, so results are predictable and auditable.
 5. **Cross verification.** Ledger columns are matched by header synonyms (no AI), so
    PDF-vs-Excel reconciliation is exact and repeatable.
+
+6. **Task 4-5 (API, database, search).** Decisions:
+   - Uploads return `202` immediately and a Redis/RQ worker does OCR and AI, so the API stays fast
+     and workers scale horizontally.
+   - PostgreSQL + pgvector for both relational data and vectors (one consistent store), with
+     full-text (GIN) and HNSW indexes; hybrid search fuses keyword and semantic ranks (RRF).
+   - Every stage writes a `processing_events` row; every correction writes an audit row.
+7. **Task 6 (web app).** A server-side proxy route keeps the API key out of the browser.
+   Issue found during review: Next.js 16 requires a Suspense boundary for `useParams` on
+   prerendered routes; fixed.
+8. **Design flaw found by clicking through the demo.** An Excel *ledger* (one row per invoice)
+   was being extracted as invoices, so every real invoice was then flagged as a duplicate. Ledgers
+   are now detected and kept as reference data for PDF-vs-Excel reconciliation.
+9. **Vision-assisted extraction.** On a phone photo, OCR misread one line amount and the grounding
+   check correctly discarded it. To recover such values safely, scanned pages are now also sent to
+   the LLM as images. An image-read number is accepted only if the OCR text shows the same number
+   with at most a one-character slip.
+10. **Evaluation (Task 7).** A labeled dataset of 55 documents and 57 invoices, and a runner that
+    measures field accuracy, hallucinations, success and failure rate, review-flag recall and
+    timings. Running it with a perfect stand-in model (an "oracle") exposed three real problems,
+    all fixed:
+    - Adjacent table columns ("3 189,00") were parsed as one number.
+    - Tesseract's default page mode dropped isolated quantities. Mode 4 found 96.6% of printed
+      amounts vs 94.6%, measured on the dataset.
+    - Incomplete line items were not flagged for review.
+11. **Docker.** One `docker compose up` starts PostgreSQL, Redis, the API, two workers and the
+    web app. The backend image uses Ubuntu 24.04 so Tesseract and Python match the versions
+    the tests ran on.
+
+## Tools used
+
+- Claude Code (Claude Opus 5.5) for design, code, tests and documentation, working in a sandbox
+  with its own PostgreSQL, Redis, Tesseract and Docker for verification.
+- The product itself uses Google Gemini (free tier) by default; Claude and local Ollama are supported.
 
 ## Verification of AI-written code
 

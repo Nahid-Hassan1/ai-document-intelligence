@@ -1,0 +1,120 @@
+"""LLM provider adapters: request shape and error handling, with the vendor SDKs faked (no network)."""
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from app.config import LLMSettings
+from app.extraction.providers import AnthropicProvider, GeminiProvider, LLMError, OllamaProvider
+
+SCHEMA = {"type": "object", "properties": {"invoices": {"type": "array"}}, "required": ["invoices"]}
+IMG = b"\xff\xd8\xff fake jpeg"
+
+
+# ---- Gemini ---------------------------------------------------------------------------
+class _FakeGeminiModels:
+    def __init__(self, behaviour):
+        self.behaviour, self.kwargs = behaviour, None
+
+    def generate_content(self, **kwargs):
+        self.kwargs = kwargs
+        if isinstance(self.behaviour, Exception):
+            raise self.behaviour
+        return SimpleNamespace(text=self.behaviour)
+
+
+def _gemini(behaviour):
+    p = GeminiProvider(LLMSettings(gemini_api_key="k", gemini_model="gemini-test"))
+    p._client = SimpleNamespace(models=_FakeGeminiModels(behaviour))
+    return p
+
+
+def test_gemini_sends_schema_system_prompt_and_images():
+    p = _gemini('{"invoices": []}')
+    assert p.generate_json("SYS", "USER", SCHEMA, images=[IMG]) == '{"invoices": []}'
+    kw = p._client.models.kwargs
+    assert kw["model"] == "gemini-test"
+    assert kw["config"].response_mime_type == "application/json"
+    assert kw["config"].response_json_schema == SCHEMA
+    assert kw["config"].system_instruction == "SYS" and kw["config"].temperature == 0
+    assert len(kw["contents"]) == 2 and kw["contents"][-1] == "USER"  # image part, then the text
+
+
+@pytest.mark.parametrize("code,retryable", [(429, True), (503, True), (400, False), (401, False)])
+def test_gemini_error_mapping(code, retryable):
+    from google.genai import errors
+    p = _gemini(errors.APIError(code, {"error": {"message": "boom", "status": "X"}}))
+    with pytest.raises(LLMError) as exc:
+        p.generate_json("S", "U", SCHEMA)
+    assert exc.value.retryable is retryable
+
+
+def test_gemini_empty_answer_is_retryable():
+    with pytest.raises(LLMError) as exc:
+        _gemini("").generate_json("S", "U", SCHEMA)
+    assert exc.value.retryable
+
+
+# ---- Claude ---------------------------------------------------------------------------
+class _FakeMessages:
+    def __init__(self, content):
+        self.content, self.kwargs = content, None
+
+    def create(self, **kwargs):
+        self.kwargs = kwargs
+        return SimpleNamespace(content=self.content)
+
+
+def test_claude_forces_tool_call_and_returns_its_input():
+    p = AnthropicProvider(LLMSettings(anthropic_api_key="k", anthropic_model="claude-test"))
+    msgs = _FakeMessages([SimpleNamespace(type="tool_use", input={"invoices": [{"x": 1}]})])
+    p._client = SimpleNamespace(messages=msgs)
+    out = p.generate_json("SYS", "USER", SCHEMA, images=[IMG])
+    assert json.loads(out) == {"invoices": [{"x": 1}]}
+    kw = msgs.kwargs
+    assert kw["tool_choice"] == {"type": "tool", "name": "record_invoices"}
+    assert kw["tools"][0]["input_schema"] == SCHEMA and kw["system"] == "SYS"
+    content = kw["messages"][0]["content"]
+    assert content[0]["type"] == "image" and content[-1] == {"type": "text", "text": "USER"}
+
+
+def test_claude_without_tool_use_is_retryable():
+    p = AnthropicProvider(LLMSettings(anthropic_api_key="k"))
+    p._client = SimpleNamespace(messages=_FakeMessages([SimpleNamespace(type="text", text="hi")]))
+    with pytest.raises(LLMError) as exc:
+        p.generate_json("S", "U", SCHEMA)
+    assert exc.value.retryable
+
+
+def test_claude_requires_key():
+    with pytest.raises(LLMError, match="ANTHROPIC_API_KEY"):
+        AnthropicProvider(LLMSettings(anthropic_api_key=None))
+
+
+# ---- Ollama ---------------------------------------------------------------------------
+def test_ollama_request_and_response(monkeypatch):
+    import httpx
+    seen = {}
+
+    def fake_post(url, json, timeout):  # noqa: A002
+        seen.update(url=url, body=json)
+        return httpx.Response(200, json={"message": {"content": '{"invoices": []}'}}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    p = OllamaProvider(LLMSettings(ollama_url="http://ollama:11434/", ollama_model="qwen-test"))
+    assert p.generate_json("SYS", "USER", SCHEMA, images=[IMG]) == '{"invoices": []}'
+    assert seen["url"] == "http://ollama:11434/api/chat"
+    assert seen["body"]["format"] == SCHEMA and seen["body"]["model"] == "qwen-test"
+    assert seen["body"]["messages"][1]["images"]
+
+
+def test_ollama_unreachable_is_retryable(monkeypatch):
+    import httpx
+
+    def boom(*a, **k):
+        raise httpx.ConnectError("refused")
+
+    monkeypatch.setattr(httpx, "post", boom)
+    with pytest.raises(LLMError) as exc:
+        OllamaProvider(LLMSettings()).generate_json("S", "U", SCHEMA)
+    assert exc.value.retryable

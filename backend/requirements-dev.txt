@@ -2,3 +2,4 @@
 pytest==9.2.0
 reportlab==5.1.3   # generates synthetic test invoices
 xlwt==1.3.0        # writes legacy .xls test files
+pytest-cov==7.1.0

@@ -1,0 +1,39 @@
+........................................................................ [ 72%]
+...........................                                              [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                   Stmts   Miss  Cover
+----------------------------------------------------------
+app/__init__.py                            0      0   100%
+app/api/__init__.py                        0      0   100%
+app/api/schemas.py                       137      0   100%
+app/check_llm.py                          40     40     0%
+app/config.py                             61      4    93%
+app/db/__init__.py                        21      0   100%
+app/db/models.py                         124      0   100%
+app/extraction/__init__.py                 0      0   100%
+app/extraction/extractor.py              104      4    96%
+app/extraction/grounding.py              175     20    89%
+app/extraction/prompts.py                  5      0   100%
+app/extraction/providers/__init__.py     103     10    90%
+app/extraction/schema.py                  49      0   100%
+app/main.py                              184     27    85%
+app/pipeline.py                           41      0   100%
+app/processing/__init__.py                23      0   100%
+app/processing/detect.py                  62      5    92%
+app/processing/image.py                   36      2    94%
+app/processing/ocr.py                     88     11    88%
+app/processing/pdf.py                     87     19    78%
+app/processing/spreadsheet.py             77      9    88%
+app/processing/types.py                   61      0   100%
+app/samples.py                           233     46    80%
+app/search/__init__.py                    76      7    91%
+app/search/embeddings.py                  46      9    80%
+app/services.py                          245     27    89%
+app/validation/__init__.py               117     11    91%
+app/verification/__init__.py             123      6    95%
+app/worker.py                             13     13     0%
+----------------------------------------------------------
+TOTAL                                   2331    270    88%
+99 passed in 16.96s

@@ -1,0 +1,19 @@
+typecheck: 0 errors
+eslint: 0 problems
+✓ Compiled successfully in 1223ms
+  Generating static pages using 3 workers (0/7) ...
+  Generating static pages using 3 workers (1/7) 
+  Generating static pages using 3 workers (3/7) 
+  Generating static pages using 3 workers (5/7) 
+✓ Generating static pages using 3 workers (7/7) in 242ms
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/backend/[...path]
+├   /documents/[id]
+│ └ ◐ /documents/[id]
+├ ○ /search
+└ ○ /verify
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
