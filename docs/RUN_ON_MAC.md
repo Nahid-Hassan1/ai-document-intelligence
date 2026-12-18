@@ -44,7 +44,7 @@ All lines should say "running" or "healthy".
 ```
 docker compose run --rm api python -m app.check_llm
 ```
-It should end with "OK". If it says the model was not found, it prints the list of models your key
+It should end with "ALL CHECKS PASSED". If it says the model was not found, it prints the list of models your key
 can use: open `.env` again, set `GEMINI_MODEL=` to a "flash" model from that list, save, and run
 `docker compose up -d` and this check again. (Or just send me the printed model list; it has no secrets.)
 
