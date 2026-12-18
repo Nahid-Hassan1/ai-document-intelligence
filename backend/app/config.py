@@ -1,0 +1,66 @@
+"""Central configuration, read from environment variables (never hard-coded secrets)."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.environ.get(name, default))
+    except ValueError:
+        return default
+
+
+def _env_float(name: str, default: float) -> float:
+    try:
+        return float(os.environ.get(name, default))
+    except ValueError:
+        return default
+
+
+@dataclass(frozen=True)
+class ProcessingSettings:
+    max_file_mb: int = field(default_factory=lambda: _env_int("MAX_FILE_MB", 100))
+    max_pdf_pages: int = field(default_factory=lambda: _env_int("MAX_PDF_PAGES", 2000))
+    # A PDF page with fewer real characters than this is treated as scanned and sent to OCR.
+    min_text_chars_per_page: int = field(default_factory=lambda: _env_int("MIN_TEXT_CHARS", 25))
+    ocr_dpi: int = field(default_factory=lambda: _env_int("OCR_DPI", 300))
+    ocr_lang: str = field(default_factory=lambda: os.environ.get("OCR_LANG", "eng"))
+    # Below this mean confidence, OCR retries with heavier image cleanup.
+    ocr_retry_confidence: float = field(default_factory=lambda: _env_float("OCR_RETRY_CONFIDENCE", 70.0))
+    ocr_workers: int = field(default_factory=lambda: _env_int("OCR_WORKERS", max(1, (os.cpu_count() or 2) - 1)))
+    max_sheet_rows_as_text: int = field(default_factory=lambda: _env_int("MAX_SHEET_ROWS_TEXT", 5000))
+
+
+@dataclass(frozen=True)
+class LLMSettings:
+    provider: str = field(default_factory=lambda: os.environ.get("LLM_PROVIDER", "gemini").lower())
+    gemini_api_key: str | None = field(default_factory=lambda: os.environ.get("GEMINI_API_KEY"))
+    gemini_model: str = field(default_factory=lambda: os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"))
+    anthropic_api_key: str | None = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY"))
+    anthropic_model: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"))
+    ollama_url: str = field(default_factory=lambda: os.environ.get("OLLAMA_URL", "http://localhost:11434"))
+    ollama_model: str = field(default_factory=lambda: os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"))
+    timeout_s: float = field(default_factory=lambda: _env_float("LLM_TIMEOUT_S", 60.0))
+    max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 3))
+    # Text longer than this is split into chunks before extraction (keeps 1000-page PDFs workable).
+    max_chars_per_call: int = field(default_factory=lambda: _env_int("LLM_MAX_CHARS", 60000))
+
+
+@dataclass(frozen=True)
+class ValidationSettings:
+    # Money comparisons tolerate rounding up to this absolute amount.
+    amount_tolerance: float = field(default_factory=lambda: _env_float("AMOUNT_TOLERANCE", 0.02))
+    # Fields with model confidence below this are flagged for review.
+    min_field_confidence: float = field(default_factory=lambda: _env_float("MIN_FIELD_CONFIDENCE", 0.6))
+    min_ocr_confidence: float = field(default_factory=lambda: _env_float("MIN_OCR_CONFIDENCE", 60.0))
+
+
+processing_settings = ProcessingSettings()
+validation_settings = ValidationSettings()
+
+
+def llm_settings() -> LLMSettings:
+    """Read lazily so tests and the API can change provider via env without re-importing."""
+    return LLMSettings()
