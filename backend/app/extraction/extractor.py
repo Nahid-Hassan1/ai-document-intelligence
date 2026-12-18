@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from ..config import llm_settings
 from ..processing.types import ProcessedDocument
 from .grounding import ground_invoice
-from .prompts import PROMPT_VERSION, REPAIR_TEMPLATE, SYSTEM_PROMPT, USER_TEMPLATE
+from .prompts import PROMPT_VERSION, REPAIR_TEMPLATE, SYSTEM_PROMPT, USER_TEMPLATE, VISION_NOTE
 from .providers import LLMError, LLMProvider, get_provider
 from .schema import FIELD_NAMES, ExtractionResult, InvoiceExtraction, llm_response_schema
 
@@ -20,20 +20,25 @@ log = logging.getLogger(__name__)
 
 def chunk_pages(doc: ProcessedDocument, max_chars: int) -> list[str]:
     """Split a document into LLM-sized chunks on page boundaries, keeping page markers."""
-    chunks, current, size = [], [], 0
+    return [text for text, _pages in _chunks(doc, max_chars)]
+
+
+def _chunks(doc: ProcessedDocument, max_chars: int) -> list[tuple[str, list]]:
+    chunks, current, pages, size = [], [], [], 0
     for page in doc.pages:
-        if not page.text.strip():
+        if not page.text.strip() and page.image_jpeg is None:
             continue
         block = f"--- page {page.index} ({page.label}) ---\n{page.text}"
         if len(block) > max_chars:  # one gigantic page/sheet: hard split
             block = block[:max_chars]
         if current and size + len(block) > max_chars:
-            chunks.append("\n\n".join(current))
-            current, size = [], 0
+            chunks.append(("\n\n".join(current), pages))
+            current, pages, size = [], [], 0
         current.append(block)
+        pages.append(page)
         size += len(block)
     if current:
-        chunks.append("\n\n".join(current))
+        chunks.append(("\n\n".join(current), pages))
     return chunks
 
 
@@ -79,12 +84,12 @@ class InvoiceExtractor:
         self._sleep = sleep
         self._schema = llm_response_schema()
 
-    def _call(self, user: str) -> list[InvoiceExtraction]:
+    def _call(self, user: str, images: list[bytes] | None = None) -> list[InvoiceExtraction]:
         """One chunk: call with retry on transient errors, and one repair round on bad JSON."""
         prompt, last_error = user, None
         for attempt in range(self.settings.max_retries + 1):
             try:
-                raw = self.provider.generate_json(SYSTEM_PROMPT, prompt, self._schema)
+                raw = self.provider.generate_json(SYSTEM_PROMPT, prompt, self._schema, images=images or None)
             except LLMError as exc:
                 last_error = exc
                 if not exc.retryable or attempt == self.settings.max_retries:
@@ -105,19 +110,26 @@ class InvoiceExtractor:
 
     def extract(self, doc: ProcessedDocument) -> ExtractionResult:
         started = time.perf_counter()
-        chunks = chunk_pages(doc, self.settings.max_chars_per_call)
+        chunks = _chunks(doc, self.settings.max_chars_per_call)
         source = "spreadsheet cells" if doc.file_type.is_spreadsheet else ("OCR text" if doc.used_ocr else "PDF text")
         results: list[list[InvoiceExtraction]] = []
-        for i, text in enumerate(chunks, start=1):
+        images_sent = 0
+        for i, (text, pages) in enumerate(chunks, start=1):
             note = f"\nPart {i} of {len(chunks)} of a long document." if len(chunks) > 1 else ""
-            results.append(self._call(USER_TEMPLATE.format(filename=doc.filename, source=source, chunk_note=note, text=text)))
+            img_pages = [p for p in pages if p.image_jpeg][: self.settings.max_images_per_call] if self.settings.vision else []
+            vision_note = VISION_NOTE.format(pages=", ".join(str(p.index) for p in img_pages)) if img_pages else ""
+            images_sent += len(img_pages)
+            user = USER_TEMPLATE.format(filename=doc.filename, source=source, chunk_note=note, vision_note=vision_note, text=text)
+            results.append(self._call(user, [p.image_jpeg for p in img_pages]))
 
         invoices = merge_invoices(results)
         full_text = "\n".join(p.text for p in doc.pages)
-        invoices = [ground_invoice(inv, full_text) for inv in invoices]
+        # With page images, a value may legitimately differ from garbled OCR text by a character;
+        # grounding then accepts a near-identical number (and lowers confidence), never an unrelated one.
+        invoices = [ground_invoice(inv, full_text, vision=images_sent > 0) for inv in invoices]
         warnings = [] if invoices else ["No invoice was found in this document."]
         return ExtractionResult(
             invoices=invoices, provider=self.provider.name, model=self.provider.model,
-            prompt_version=PROMPT_VERSION, llm_calls=len(chunks),
+            prompt_version=PROMPT_VERSION, llm_calls=len(chunks), images_sent=images_sent,
             duration_ms=int((time.perf_counter() - started) * 1000), warnings=warnings,
         )

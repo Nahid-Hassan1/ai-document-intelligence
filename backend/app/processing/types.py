@@ -42,6 +42,10 @@ class PageContent(BaseModel):
         default=None, description="Cell grid for spreadsheet sheets (kept for cross-verification)"
     )
     warnings: list[str] = Field(default_factory=list)
+    image_jpeg: bytes | None = Field(
+        default=None, exclude=True, repr=False,
+        description="Downscaled page image for OCR pages, sent to vision-capable LLMs (never stored)",
+    )
 
 
 class ProcessedDocument(BaseModel):

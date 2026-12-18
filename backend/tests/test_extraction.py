@@ -168,3 +168,55 @@ def test_gemini_without_key_gives_clear_error(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(LLMError, match="GEMINI_API_KEY"):
         get_provider("gemini")
+
+
+# ---- vision-assisted extraction for scanned pages ---------------------------------------
+def _phone_photo(truth):
+    img = samples.degrade(samples.render_png(samples.invoice_pdf(truth)), 3)
+    return process_document("phone.jpg", samples.image_bytes(img, "JPEG", quality=60))
+
+
+def test_scanned_pages_are_sent_as_images():
+    truth = samples.make_invoice(3)
+    doc = _phone_photo(truth)
+    provider = MockProvider(lambda _u: {"invoices": [truth_to_llm_json(truth)]})
+    result = _extract(doc, provider)
+    assert provider.images == [1] and result.images_sent == 1
+    assert "Page images are attached" in provider.calls[0]
+
+
+def test_digital_pdf_sends_no_images(invoice, mock_for):
+    provider = mock_for(invoice)
+    _extract(process_document("inv.pdf", samples.invoice_pdf(invoice)), provider)
+    assert provider.images == [0]
+
+
+def test_value_read_from_image_is_kept_when_ocr_nearly_agrees():
+    """OCR garbled one digit of an amount; the model read it from the image. Kept, lower confidence."""
+    truth = samples.make_invoice(3)
+    doc = _phone_photo(truth)
+    amount = truth.line_items[0].amount
+    assert f"{amount:,.2f}" not in doc.full_text  # this sample's OCR really misreads it
+    inv = _extract(doc, MockProvider(lambda _u: {"invoices": [truth_to_llm_json(truth)]})).invoices[0]
+    assert inv.line_items[0].amount == amount
+    assert inv.line_items[0].confidence <= 0.75
+    assert any("read from the page image" in w for w in inv.warnings)
+
+
+def test_vision_does_not_let_invented_values_through():
+    truth = samples.make_invoice(3)
+    doc = _phone_photo(truth)
+    fake = truth_to_llm_json(truth)
+    fake["total"]["value"] = 98765.43
+    inv = _extract(doc, MockProvider(lambda _u: {"invoices": [fake]})).invoices[0]
+    assert inv.total.value is None
+
+
+def test_vision_can_be_switched_off(monkeypatch):
+    import dataclasses
+    truth = samples.make_invoice(3)
+    provider = MockProvider(lambda _u: {"invoices": [truth_to_llm_json(truth)]})
+    ex = InvoiceExtractor(provider=provider, sleep=lambda _s: None)
+    ex.settings = dataclasses.replace(ex.settings, vision=False)
+    ex.extract(_phone_photo(truth))
+    assert provider.images == [0]

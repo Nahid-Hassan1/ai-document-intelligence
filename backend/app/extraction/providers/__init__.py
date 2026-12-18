@@ -3,6 +3,7 @@ gemini (default, free tier) | anthropic | ollama (local, free) | mock (tests/off
 """
 from __future__ import annotations
 
+import base64
 import json
 from abc import ABC, abstractmethod
 from collections.abc import Callable
@@ -21,8 +22,9 @@ class LLMProvider(ABC):
     model: str = ""
 
     @abstractmethod
-    def generate_json(self, system: str, user: str, schema: dict) -> str:
-        """Return the model's raw JSON text for the given prompt and JSON schema."""
+    def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
+        """Return the model's raw JSON text for the prompt and JSON schema.
+        `images` are JPEG page images for scanned pages (vision-assisted extraction)."""
 
 
 class GeminiProvider(LLMProvider):
@@ -36,13 +38,15 @@ class GeminiProvider(LLMProvider):
         self.model = s.gemini_model
         self._client = genai.Client(api_key=s.gemini_api_key, http_options={"timeout": int(s.timeout_s * 1000)})
 
-    def generate_json(self, system: str, user: str, schema: dict) -> str:
+    def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
         from google.genai import errors, types
 
+        contents: list = [types.Part.from_bytes(data=img, mime_type="image/jpeg") for img in images or []]
+        contents.append(user)
         try:
             resp = self._client.models.generate_content(
                 model=self.model,
-                contents=user,
+                contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=system,
                     response_mime_type="application/json",
@@ -70,16 +74,21 @@ class AnthropicProvider(LLMProvider):
         self.model = s.anthropic_model
         self._client = anthropic.Anthropic(api_key=s.anthropic_api_key, timeout=s.timeout_s, max_retries=0)
 
-    def generate_json(self, system: str, user: str, schema: dict) -> str:
+    def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
         import anthropic
 
+        content: list[dict] = [
+            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(img).decode()}}
+            for img in images or []
+        ]
+        content.append({"type": "text", "text": user})
         # Forcing a single tool call is the most reliable way to get schema-shaped JSON from Claude.
         try:
             msg = self._client.messages.create(
                 model=self.model,
                 max_tokens=16000,
                 system=system,
-                messages=[{"role": "user", "content": user}],
+                messages=[{"role": "user", "content": content}],
                 tools=[{"name": "record_invoices", "description": "Record the extracted invoices.", "input_schema": schema}],
                 tool_choice={"type": "tool", "name": "record_invoices"},
             )
@@ -101,13 +110,16 @@ class OllamaProvider(LLMProvider):
         self._url = s.ollama_url.rstrip("/")
         self._timeout = s.timeout_s * 3  # local CPU inference is slower
 
-    def generate_json(self, system: str, user: str, schema: dict) -> str:
+    def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
         import httpx
 
+        user_msg: dict = {"role": "user", "content": user}
+        if images:  # only vision models (e.g. qwen2.5vl, llama3.2-vision) use these
+            user_msg["images"] = [base64.b64encode(i).decode() for i in images]
         try:
             r = httpx.post(f"{self._url}/api/chat", timeout=self._timeout, json={
                 "model": self.model, "stream": False, "format": schema, "options": {"temperature": 0},
-                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                "messages": [{"role": "system", "content": system}, user_msg],
             })
             r.raise_for_status()
         except httpx.HTTPStatusError as exc:
@@ -125,10 +137,12 @@ class MockProvider(LLMProvider):
     def __init__(self, responder: Callable[[str], str | dict] | None = None, model: str = "mock-1"):
         self.model = model
         self.calls: list[str] = []
+        self.images: list[int] = []  # number of images sent per call
         self._responder = responder or (lambda _u: {"invoices": []})
 
-    def generate_json(self, system: str, user: str, schema: dict) -> str:
+    def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
         self.calls.append(user)
+        self.images.append(len(images or []))
         out = self._responder(user)
         if isinstance(out, Exception):
             raise out

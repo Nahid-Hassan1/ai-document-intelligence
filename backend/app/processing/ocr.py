@@ -98,6 +98,17 @@ def _run_tesseract(arr: np.ndarray, psm: int = 3) -> tuple[str, float]:
     return text, round(confidence, 1)
 
 
+def page_jpeg(img: Image.Image, max_side: int = 1600, quality: int = 85) -> bytes:
+    """Compact page image for vision-assisted extraction (keeps LLM payloads small)."""
+    import io
+
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    img.thumbnail((max_side, max_side))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=quality, optimize=True)
+    return buf.getvalue()
+
+
 def ocr_image(img: Image.Image) -> OcrResult:
     text, conf = _run_tesseract(light_preprocess(img))
     best = OcrResult(text, conf, "light")

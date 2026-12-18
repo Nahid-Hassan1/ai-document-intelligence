@@ -16,6 +16,7 @@ from decimal import Decimal, InvalidOperation
 
 from dateutil import parser as dateparser
 from rapidfuzz import fuzz
+from rapidfuzz.distance import Levenshtein
 
 from .schema import MONEY_FIELDS, InvoiceExtraction
 
@@ -68,6 +69,34 @@ def numbers_in(text: str) -> set[Decimal]:
     for m in _NUM.finditer(text):
         found |= _parse_number_token(m.group())
     return found
+
+
+_OCR_DIGIT = str.maketrans({"O": "0", "o": "0", "D": "0", "S": "5", "s": "5", "I": "1", "l": "1", "|": "1", "B": "8", "Z": "2", "g": "9"})
+
+
+def ocr_digit_tokens(text: str) -> set[str]:
+    """Digit strings of number-like OCR tokens, with common OCR letter/digit confusions undone."""
+    out = set()
+    for tok in re.findall(r"\S+", text):
+        if sum(ch.isdigit() for ch in tok) < 2:
+            continue
+        digits = re.sub(r"\D", "", tok.translate(_OCR_DIGIT))
+        if digits:
+            out.add(digits)
+    return out
+
+
+def near_number(value: Decimal, tokens: set[str]) -> str | None:
+    """A number in the OCR text that differs from `value` by at most one character (an OCR slip)."""
+    target = f"{abs(value):.2f}".replace(".", "")
+    candidates = {target, target[:-2]} if target.endswith("00") else {target}
+    # Short numbers (quantities like 10) are too easy to match by accident: they must match exactly.
+    candidates = {c for c in candidates if len(c) >= 3}
+    for tok in tokens:
+        for c in candidates:
+            if abs(len(tok) - len(c)) <= 1 and Levenshtein.distance(tok, c) <= 1:
+                return tok
+    return None
 
 
 def _norm(s: str) -> str:
@@ -129,8 +158,11 @@ def currency_grounded(code: str, doc_lower: str) -> bool:
     return any(h in doc_lower for h in hints)
 
 
-def ground_invoice(inv: InvoiceExtraction, doc_text: str) -> InvoiceExtraction:
+def ground_invoice(inv: InvoiceExtraction, doc_text: str, vision: bool = False) -> InvoiceExtraction:
+    """`vision=True` when page images were sent with the OCR text: numbers may then differ from the
+    OCR text by one character (the model read the image), and are kept with lowered confidence."""
     doc_lower = doc_text.lower()
+    ocr_tokens = ocr_digit_tokens(doc_text) if vision else set()
     doc_norm = _norm(doc_text)
     doc_compact = re.sub(r"\s+", "", doc_lower)
     doc_numbers = numbers_in(doc_text)
@@ -173,10 +205,14 @@ def ground_invoice(inv: InvoiceExtraction, doc_text: str) -> InvoiceExtraction:
         val = to_decimal(f.value)
         if val is None:
             discard(field, "not a number")
-        elif val not in doc_numbers and -val not in doc_numbers:
-            discard(field, "this amount does not appear in the document")
-        else:
+        elif val in doc_numbers or -val in doc_numbers:
             f.value = float(val)
+        elif vision and (seen := near_number(val, ocr_tokens)):
+            f.value = float(val)
+            f.confidence = round(min(f.confidence, 0.75), 2)
+            notes.append(f"{field}: read from the page image ({val}); OCR text shows '{seen}'")
+        else:
+            discard(field, "this amount does not appear in the document")
 
     for i, li in enumerate(inv.line_items, start=1):
         for attr in ("quantity", "unit_price", "amount"):
@@ -184,12 +220,16 @@ def ground_invoice(inv: InvoiceExtraction, doc_text: str) -> InvoiceExtraction:
             if v is None:
                 continue
             dv = to_decimal(v)
-            if dv is None or (dv not in doc_numbers and -dv not in doc_numbers):
+            if dv is not None and (dv in doc_numbers or -dv in doc_numbers):
+                setattr(li, attr, float(dv))
+            elif dv is not None and vision and (seen := near_number(dv, ocr_tokens)):
+                setattr(li, attr, float(dv))
+                li.confidence = min(li.confidence, 0.75)
+                notes.append(f"Line {i}: {attr} read from the page image ({dv}); OCR text shows '{seen}'")
+            else:
                 notes.append(f"Line {i}: discarded {attr} '{v}' (not in the document)")
                 setattr(li, attr, None)
                 li.confidence = min(li.confidence, 0.5)
-            else:
-                setattr(li, attr, float(dv))
         if li.description and not text_grounded(li.description, doc_norm, threshold=80):
             notes.append(f"Line {i}: description not found verbatim; check it")
             li.confidence = min(li.confidence, 0.5)

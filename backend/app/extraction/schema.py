@@ -62,6 +62,7 @@ class ExtractionResult(BaseModel):
     model: str
     prompt_version: str
     llm_calls: int = 0
+    images_sent: int = 0
     duration_ms: int = 0
     warnings: list[str] = Field(default_factory=list)
 

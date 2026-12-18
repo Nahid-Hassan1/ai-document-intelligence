@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pypdfium2 as pdfium
 
 from ..config import processing_settings as cfg
-from .ocr import ocr_image
+from .ocr import ocr_image, page_jpeg
 from .types import DocumentProcessingError, PageContent, ProcessingErrorCode
 
 log = logging.getLogger(__name__)
@@ -65,7 +65,9 @@ def _ocr_page(data: bytes, index: int) -> PageContent:
     try:
         page = doc[index]
         bitmap = page.render(scale=cfg.ocr_dpi / 72)
-        result = ocr_image(bitmap.to_pil())
+        pil = bitmap.to_pil()
+        result = ocr_image(pil)
+        jpeg = page_jpeg(pil)
     finally:
         doc.close()
     warnings = []
@@ -73,7 +75,7 @@ def _ocr_page(data: bytes, index: int) -> PageContent:
         warnings.append("OCR found no readable text on this page.")
     return PageContent(
         index=index + 1, label=f"page {index + 1}", text=result.text, method="ocr",
-        ocr_confidence=result.confidence, warnings=warnings,
+        ocr_confidence=result.confidence, warnings=warnings, image_jpeg=jpeg,
     )
 
 

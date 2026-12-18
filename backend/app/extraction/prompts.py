@@ -1,6 +1,6 @@
 """Versioned LLM prompts. The version is stored with every result so outputs are traceable."""
 
-PROMPT_VERSION = "invoice-extract-v1.0"
+PROMPT_VERSION = "invoice-extract-v1.1"
 
 SYSTEM_PROMPT = """You are a meticulous accounts-payable data extraction engine.
 You read text that was extracted from business documents (digital PDFs, OCR of scans/photos,
@@ -30,13 +30,19 @@ ABSOLUTE RULES
 Return only JSON matching the schema."""
 
 USER_TEMPLATE = """Document file: {filename}
-Source type: {source}{chunk_note}
+Source type: {source}{chunk_note}{vision_note}
 
 <document_text>
 {text}
 </document_text>
 
 Extract every invoice in the document text above."""
+
+VISION_NOTE = """
+
+Page images are attached for the scanned pages listed here: {pages}. OCR text can contain
+misread characters (e.g. 5 read as S, a dropped digit). When the OCR text and the image disagree,
+use the value printed in the image. Never use an image to add a value that is not printed on it."""
 
 REPAIR_TEMPLATE = """Your previous answer was not valid for the required schema:
 {error}

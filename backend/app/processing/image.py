@@ -5,7 +5,7 @@ import io
 
 from PIL import Image, ImageFile, ImageSequence, UnidentifiedImageError
 
-from .ocr import ocr_image
+from .ocr import ocr_image, page_jpeg
 from .types import DocumentProcessingError, PageContent, ProcessingErrorCode
 
 Image.MAX_IMAGE_PIXELS = 200_000_000  # guard against decompression bombs, still allows 600-dpi A3 scans
@@ -50,6 +50,6 @@ def process_image(data: bytes, filename: str) -> tuple[list[PageContent], list[s
         label = f"page {i + 1}" if len(frames) > 1 else "image"
         pages.append(PageContent(
             index=i + 1, label=label, text=result.text, method="ocr",
-            ocr_confidence=result.confidence, warnings=page_warnings,
+            ocr_confidence=result.confidence, warnings=page_warnings, image_jpeg=page_jpeg(frame),
         ))
     return pages, warnings
