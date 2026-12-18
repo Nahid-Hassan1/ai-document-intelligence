@@ -88,6 +88,8 @@ Command (on the candidate's machine, inside Docker):
 docker compose run --rm -v ./backend/evaluation:/app/evaluation api python -m evaluation.run_eval --provider gemini --sleep 4
 ```
 
+On Linux hosts, add `--user "$(id -u)"` after `run` so the container can write the results folder. Docker Desktop on Mac and Windows does not need it.
+
 | Metric | Value |
 |---|---|
 | Model | _to be filled from results/gemini/report.md_ |

@@ -34,7 +34,7 @@ API documentation (send the `X-API-Key` header with the value of `API_KEY` from 
 
 Stop with `docker compose down`. Add `-v` to also delete the stored data.
 
-Sample files to try are in [`backend/evaluation/dataset/files`](backend/evaluation/dataset/files).
+Sample files to try are in [`backend/evaluation/demo_files`](backend/evaluation/demo_files), and many more in the evaluation dataset.
 
 ---
 
@@ -116,7 +116,7 @@ python -m evaluation.build_dataset    # (re)build the labeled dataset
 python -m evaluation.run_eval --provider gemini --sleep 4   # measured metrics -> evaluation/results/
 ```
 
-With Docker only: `docker compose run --rm -v ./backend/evaluation:/app/evaluation api python -m evaluation.run_eval --provider gemini --sleep 4`
+With Docker only: `docker compose run --rm -v ./backend/evaluation:/app/evaluation api python -m evaluation.run_eval --provider gemini --sleep 4` (on Linux, add `--user "$(id -u)"` after `run` so the results folder is writable)
 
 ## Project structure
 
