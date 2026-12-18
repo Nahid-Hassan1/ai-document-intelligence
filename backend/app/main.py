@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from . import services
 from .api.schemas import (
-    ApproveIn, CompareIn, CorrectionIn, DocumentDetail, DocumentOut, EventOut, InvoiceOut, PageOut, ReconcileIn,
+    ApproveIn, CompareIn, CorrectionIn, DocumentDetail, DocumentOut, EventOut, InvoiceOut, LedgerOut, PageOut, ReconcileIn,
     ResultsOut, SearchHit, StatsOut, UploadItem, UploadResponse,
 )
 from .config import app_settings, processing_settings
@@ -150,6 +150,14 @@ def document_results(session: DB, document_id: uuid.UUID):
 @app.get("/api/v1/documents/{document_id}/pages", response_model=list[PageOut], tags=["documents"], dependencies=auth)
 def document_pages(session: DB, document_id: uuid.UUID):
     return [PageOut.model_validate(p) for p in _doc_or_404(session, document_id).pages]
+
+
+@app.get("/api/v1/documents/{document_id}/ledger", response_model=LedgerOut, tags=["documents"], dependencies=auth)
+def document_ledger(session: DB, document_id: uuid.UUID):
+    """Rows of a ledger spreadsheet, as read for reconciliation."""
+    doc = _doc_or_404(session, document_id)
+    rows = [inv.simple() for p in doc.pages if p.rows for inv in ledger_from_rows(p.rows)]
+    return LedgerOut(document_id=doc.id, rows=rows)
 
 
 @app.get("/api/v1/documents/{document_id}/file", tags=["documents"], dependencies=auth)

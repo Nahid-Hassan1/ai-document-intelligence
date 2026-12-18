@@ -25,6 +25,7 @@ from .processing import DocumentProcessingError, process_document
 from .processing.detect import SUPPORTED_EXTENSIONS
 from .search.embeddings import get_embedder, invoice_search_text
 from .validation import KnownInvoice, validate_invoice
+from .verification import ledger_from_rows
 
 log = logging.getLogger(__name__)
 
@@ -215,6 +216,20 @@ def process_document_job(document_id: str, provider=None) -> str:
             doc.warnings += [f"{p.label}: {w}" for w in p.warnings]
         t1 = time.perf_counter()
         _event(session, doc, "text_extracted", pages=processed.page_count, ocr=processed.used_ocr, ms=int((t1 - t0) * 1000))
+
+        # A spreadsheet laid out as a ledger (header row + one row per invoice) is reference data for
+        # PDF-vs-Excel reconciliation, not a set of new invoices: storing its rows as invoices would make
+        # every real invoice look like a duplicate. It is read deterministically, without the LLM.
+        ledger_rows = sum(len(ledger_from_rows(p.rows)) for p in processed.pages if p.rows) if processed.file_type.is_spreadsheet else 0
+        if ledger_rows:
+            doc.document_kind = "ledger"
+            doc.timings_ms = {"processing": int((t1 - t0) * 1000), "total": int((t1 - t0) * 1000)}
+            doc.status, doc.stage, doc.progress = "completed", "done", 100
+            _event(session, doc, "ledger_detected", rows=ledger_rows)
+            _event(session, doc, "completed", status=doc.status, invoices=0, ms=doc.timings_ms["total"])
+            session.commit()
+            return doc.status
+        doc.document_kind = "invoice"
         _progress(session, doc, "extracting", 40)
 
         try:

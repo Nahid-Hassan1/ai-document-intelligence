@@ -41,6 +41,8 @@ class Document(Base):
     size_bytes: Mapped[int] = mapped_column(BigInteger)
     sha256: Mapped[str] = mapped_column(String(64), index=True)
     storage_path: Mapped[str] = mapped_column(String(500))
+    # "invoice" (one or more invoices) or "ledger" (a table with one row per invoice, used for reconciliation)
+    document_kind: Mapped[str] = mapped_column(String(10), default="invoice", server_default="invoice")
     # queued -> processing -> completed | needs_review | failed
     status: Mapped[str] = mapped_column(String(20), default="queued", index=True)
     stage: Mapped[str | None] = mapped_column(String(30))          # current/last pipeline stage

@@ -192,6 +192,10 @@ def test_pdf_vs_pdf_and_pdf_vs_excel_endpoints(client):
     assert cmp["status"] == "match", cmp
 
     ledger = _upload(client, ("ledger.xlsx", samples.ledger_xlsx([a, samples.make_invoice(110, wrong_total=True)]), "application/octet-stream"))
+    ledger_doc = client.get(f"/api/v1/documents/{ledger['items'][0]['document_id']}", headers=H).json()
+    assert ledger_doc["document_kind"] == "ledger" and ledger_doc["status"] == "completed" and ledger_doc["invoice_count"] == 0
+    rows = client.get(f"/api/v1/documents/{ledger_doc['id']}/ledger", headers=H).json()["rows"]
+    assert [r["invoice_number"] for r in rows] == [a.invoice_number, b.invoice_number]
     rep = client.post("/api/v1/verify/reconcile", headers=H,
                       json={"document_ids": ids, "ledger_document_id": ledger["items"][0]["document_id"]}).json()
     assert rep["summary"]["matched_ok"] == 1 and rep["summary"]["matched_with_differences"] == 1

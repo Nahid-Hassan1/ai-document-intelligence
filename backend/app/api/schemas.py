@@ -22,6 +22,7 @@ class DocumentOut(BaseModel):
     batch_id: uuid.UUID | None
     filename: str
     file_type: str | None
+    document_kind: str
     size_bytes: int
     status: str
     stage: str | None
@@ -166,6 +167,11 @@ class CompareIn(BaseModel):
 class ReconcileIn(BaseModel):
     document_ids: list[uuid.UUID] = Field(description="Processed invoice documents (PDFs, images...)")
     ledger_document_id: uuid.UUID = Field(description="A processed spreadsheet with one row per invoice")
+
+
+class LedgerOut(BaseModel):
+    document_id: uuid.UUID
+    rows: list[dict]
 
 
 class StatsOut(BaseModel):
