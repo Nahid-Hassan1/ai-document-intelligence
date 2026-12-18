@@ -220,3 +220,10 @@ def test_vision_can_be_switched_off(monkeypatch):
     ex.settings = dataclasses.replace(ex.settings, vision=False)
     ex.extract(_phone_photo(truth))
     assert provider.images == [0]
+
+
+def test_adjacent_table_columns_are_not_merged_into_one_number():
+    """'3 189,00' in a table row is quantity 3 and price 189,00 (found by the evaluation run)."""
+    nums = numbers_in("Office chair 3 189,00 567,00")
+    assert {to_decimal(3), to_decimal(189), to_decimal(567)} <= nums
+    assert to_decimal(3189) in nums  # the thousands-separator reading is kept too

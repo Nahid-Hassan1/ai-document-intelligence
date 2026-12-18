@@ -130,10 +130,67 @@ def _draw_invoice(c: canvas.Canvas, inv: InvoiceTruth, page_note: str | None = N
         c.drawString(50, 40, page_note)
 
 
-def invoice_pdf(inv: InvoiceTruth, extra_pages: int = 0) -> bytes:
+def _fmt_eu(x: float | None) -> str:
+    return "" if x is None else f"{x:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+          "October", "November", "December"]
+
+
+def _draw_invoice_b(c: canvas.Canvas, inv: InvoiceTruth, page_note: str | None = None) -> None:
+    """A second, different layout: European number format, long-form date, different labels,
+    supplier in a footer, totals labelled 'Net / VAT / Amount due'."""
+    w, h = A4
+    c.setFont("Helvetica-Bold", 16)
+    c.drawRightString(w - 50, h - 60, "TAX INVOICE")
+    c.setFont("Helvetica", 10)
+    y = h - 110
+    if inv.customer_name:
+        c.drawString(50, y, "Sold to:")
+        c.setFont("Helvetica-Bold", 11)
+        c.drawString(50, y - 14, inv.customer_name)
+        c.setFont("Helvetica", 10)
+    if inv.invoice_number:
+        c.drawRightString(w - 50, y, f"Bill No. {inv.invoice_number}")
+    if inv.invoice_date:
+        yy, mm, dd = inv.invoice_date.split("-")
+        c.drawRightString(w - 50, y - 14, f"Date of issue: {int(dd)} {MONTHS[int(mm) - 1]} {yy}")
+    if inv.currency:
+        c.drawRightString(w - 50, y - 28, f"All amounts in {inv.currency}")
+    y -= 80
+    c.setFillGray(0.92)
+    c.rect(45, y - 6, w - 90, 20, fill=1, stroke=0)
+    c.setFillGray(0)
+    c.setFont("Helvetica-Bold", 10)
+    for x, label in ((50, "Item"), (330, "Units"), (390, "Price"), (w - 50, "Line total")):
+        (c.drawRightString if label == "Line total" else c.drawString)(x, y, label)
+    c.setFont("Helvetica", 10)
+    for item in inv.line_items:
+        y -= 18
+        c.drawString(50, y, item.description)
+        c.drawString(330, y, f"{item.quantity:g}")
+        c.drawString(390, y, _fmt_eu(item.unit_price))
+        c.drawRightString(w - 50, y, _fmt_eu(item.amount))
+    y -= 36
+    for label, val in (("Net amount", inv.subtotal), ("VAT", inv.tax), ("Amount due", inv.total)):
+        if val is not None:
+            c.setFont("Helvetica-Bold" if label == "Amount due" else "Helvetica", 10)
+            c.drawString(360, y, label)
+            c.drawRightString(w - 50, y, _fmt_eu(val))
+            y -= 16
+    if inv.supplier_name:
+        c.setFont("Helvetica", 8)
+        c.drawCentredString(w / 2, 50, f"{inv.supplier_name} · Registered office: 4 Harbour Road · VAT reg. GB 123 4567 89")
+    if page_note:
+        c.setFont("Helvetica-Oblique", 8)
+        c.drawString(50, 35, page_note)
+
+
+def invoice_pdf(inv: InvoiceTruth, extra_pages: int = 0, layout: str = "a") -> bytes:
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
-    _draw_invoice(c, inv, "Page 1" if extra_pages else None)
+    (_draw_invoice_b if layout == "b" else _draw_invoice)(c, inv, "Page 1" if extra_pages else None)
     for p in range(extra_pages):
         c.showPage()
         c.setFont("Helvetica", 11)

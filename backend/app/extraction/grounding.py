@@ -67,7 +67,13 @@ def _parse_number_token(tok: str) -> set[Decimal]:
 def numbers_in(text: str) -> set[Decimal]:
     found: set[Decimal] = set()
     for m in _NUM.finditer(text):
-        found |= _parse_number_token(m.group())
+        tok = m.group()
+        found |= _parse_number_token(tok)
+        # "3 189,00" may be one number with a space separator OR a quantity followed by a price
+        # (adjacent table columns): keep both readings.
+        if " " in tok or "\u00a0" in tok:
+            for part in re.split(r"[ \u00a0]+", tok):
+                found |= _parse_number_token(part)
     return found
 
 

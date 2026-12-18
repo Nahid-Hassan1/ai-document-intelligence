@@ -108,6 +108,8 @@ def validate_invoice(
         q, p, a = to_decimal(li.quantity), to_decimal(li.unit_price), to_decimal(li.amount)
         if a is None:
             add("line_amount_missing", Severity.WARNING, f"Line {i} has no amount.", "line_items")
+        elif q is None or p is None:
+            add("line_incomplete", Severity.WARNING, f"Line {i} is missing its {'quantity' if q is None else 'unit price'}.", "line_items")
         if q is not None and q <= 0:
             add("invalid_quantity", Severity.WARNING, f"Line {i} has quantity {q}.", "line_items")
         if q is not None and p is not None and a is not None:

@@ -1,0 +1,13 @@
+Invoice Number,INV-2025-1154
+Invoice Date,2025-08-07
+Supplier,Blue Harbor Logistics
+Customer,Wide World Importers
+Currency,EUR
+
+Description,Quantity,Unit Price,Amount
+Ink cartridge black,8,39.99,319.92
+Shipping pallet,11,55.0,605.0
+
+,,Subtotal,924.92
+,,Tax,92.49
+,,Total,1017.41

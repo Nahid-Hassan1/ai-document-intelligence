@@ -1,0 +1,2338 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "file": "digital_00.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-7135",
+          "invoice_date": "2026-10-07",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Contoso Retail",
+          "subtotal": 1980.93,
+          "tax": 198.09,
+          "total": 2179.02,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Office chair",
+              "quantity": 9,
+              "unit_price": 189.0,
+              "amount": 1701.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 7,
+              "unit_price": 39.99,
+              "amount": 279.93
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "digital_01.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-4965",
+          "invoice_date": "2025-01-14",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Litware Systems",
+          "subtotal": 4446.48,
+          "tax": 889.3,
+          "total": 5335.78,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Office chair",
+              "quantity": 3,
+              "unit_price": 189.0,
+              "amount": 567.0
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 11,
+              "unit_price": 12.0,
+              "amount": 132.0
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 10,
+              "unit_price": 310.0,
+              "amount": 3100.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 10,
+              "unit_price": 18.75,
+              "amount": 187.5
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 2,
+              "unit_price": 229.99,
+              "amount": 459.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "digital_02.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-9224",
+          "invoice_date": "2026-09-03",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 6700.68,
+          "tax": 1005.1,
+          "total": 7705.78,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Network switch 24-port",
+              "quantity": 8,
+              "unit_price": 310.0,
+              "amount": 2480.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 9,
+              "unit_price": 120.0,
+              "amount": 1080.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 8,
+              "unit_price": 189.0,
+              "amount": 1512.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 7,
+              "unit_price": 229.99,
+              "amount": 1609.93
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 1,
+              "unit_price": 18.75,
+              "amount": 18.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "digital_03.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-2125",
+          "invoice_date": "2025-01-05",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Fabrikam Manufacturing",
+          "subtotal": 7141.82,
+          "tax": 714.18,
+          "total": 7856.0,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 6,
+              "unit_price": 39.99,
+              "amount": 239.94
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 11,
+              "unit_price": 310.0,
+              "amount": 3410.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 1,
+              "unit_price": 189.0,
+              "amount": 189.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 12,
+              "unit_price": 45.25,
+              "amount": 543.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 12,
+              "unit_price": 229.99,
+              "amount": 2759.88
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "digital_04.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-6306",
+          "invoice_date": "2026-04-26",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Adventure Works",
+          "subtotal": 5121.16,
+          "tax": 1024.23,
+          "total": 6145.39,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 5,
+              "unit_price": 45.25,
+              "amount": 226.25
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 6,
+              "unit_price": 310.0,
+              "amount": 1860.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 9,
+              "unit_price": 229.99,
+              "amount": 2069.91
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 11,
+              "unit_price": 55.0,
+              "amount": 605.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 3,
+              "unit_price": 120.0,
+              "amount": 360.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "digital_05.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-6062",
+          "invoice_date": "2025-10-03",
+          "supplier_name": "Orion Medical Supplies",
+          "customer_name": "Contoso Retail",
+          "subtotal": 4630.39,
+          "tax": 231.52,
+          "total": 4861.91,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 4,
+              "unit_price": 24.5,
+              "amount": 98.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 10,
+              "unit_price": 189.0,
+              "amount": 1890.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 6,
+              "unit_price": 18.75,
+              "amount": 112.5
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 11,
+              "unit_price": 229.99,
+              "amount": 2529.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "digital_06.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-1931",
+          "invoice_date": "2025-09-02",
+          "supplier_name": "Pioneer Foods Inc",
+          "customer_name": "Litware Systems",
+          "subtotal": 1293.95,
+          "tax": 129.4,
+          "total": 1423.35,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 5,
+              "unit_price": 229.99,
+              "amount": 1149.95
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 12,
+              "unit_price": 12.0,
+              "amount": 144.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "digital_07.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-9834",
+          "invoice_date": "2026-05-08",
+          "supplier_name": "Pioneer Foods Inc",
+          "customer_name": "Fabrikam Manufacturing",
+          "subtotal": 5674.95,
+          "tax": 851.24,
+          "total": 6526.19,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Consulting hour",
+              "quantity": 12,
+              "unit_price": 120.0,
+              "amount": 1440.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 3,
+              "unit_price": 39.99,
+              "amount": 119.97
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 11,
+              "unit_price": 310.0,
+              "amount": 3410.0
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 10,
+              "unit_price": 24.5,
+              "amount": 245.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 2,
+              "unit_price": 229.99,
+              "amount": 459.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "multipage_00.pdf",
+      "category": "pdf_multipage",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-4507",
+          "invoice_date": "2026-02-02",
+          "supplier_name": "Greenfield Office Co",
+          "customer_name": "Fabrikam Manufacturing",
+          "subtotal": 782.67,
+          "tax": 78.27,
+          "total": 860.94,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 12,
+              "unit_price": 24.5,
+              "amount": 294.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 9,
+              "unit_price": 18.75,
+              "amount": 168.75
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 8,
+              "unit_price": 39.99,
+              "amount": 319.92
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "multipage_01.pdf",
+      "category": "pdf_multipage",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-4347",
+          "invoice_date": "2025-09-21",
+          "supplier_name": "Delta Packaging GmbH",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 2585.68,
+          "tax": 258.57,
+          "total": 2844.25,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Network switch 24-port",
+              "quantity": 7,
+              "unit_price": 310.0,
+              "amount": 2170.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 7,
+              "unit_price": 39.99,
+              "amount": 279.93
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 3,
+              "unit_price": 45.25,
+              "amount": 135.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "multipage_02.pdf",
+      "category": "pdf_multipage",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-3923",
+          "invoice_date": "2025-08-22",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Adventure Works",
+          "subtotal": 1557.64,
+          "tax": 311.53,
+          "total": 1869.17,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Shipping pallet",
+              "quantity": 11,
+              "unit_price": 55.0,
+              "amount": 605.0
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 8,
+              "unit_price": 24.5,
+              "amount": 196.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 7,
+              "unit_price": 45.25,
+              "amount": 316.75
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 11,
+              "unit_price": 39.99,
+              "amount": 439.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_00.pdf",
+      "category": "pdf_batch",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-4250",
+          "invoice_date": "2025-08-14",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Wide World Importers",
+          "subtotal": 821.44,
+          "tax": 164.29,
+          "total": 985.73,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 10,
+              "unit_price": 12.0,
+              "amount": 120.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 1,
+              "unit_price": 229.99,
+              "amount": 229.99
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 6,
+              "unit_price": 45.25,
+              "amount": 271.5
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 5,
+              "unit_price": 39.99,
+              "amount": 199.95
+            }
+          ]
+        },
+        {
+          "invoice_number": "INV-2026-8308",
+          "invoice_date": "2026-02-07",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 950.75,
+          "tax": 142.61,
+          "total": 1093.36,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Shipping pallet",
+              "quantity": 7,
+              "unit_price": 55.0,
+              "amount": 385.0
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 4,
+              "unit_price": 12.0,
+              "amount": 48.0
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 5,
+              "unit_price": 24.5,
+              "amount": 122.5
+            },
+            {
+              "description": "Office chair",
+              "quantity": 1,
+              "unit_price": 189.0,
+              "amount": 189.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 11,
+              "unit_price": 18.75,
+              "amount": 206.25
+            }
+          ]
+        },
+        {
+          "invoice_number": "INV-2026-3841",
+          "invoice_date": "2026-09-16",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Adventure Works",
+          "subtotal": 574.0,
+          "tax": 114.8,
+          "total": 688.8,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Office chair",
+              "quantity": 1,
+              "unit_price": 189.0,
+              "amount": 189.0
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 7,
+              "unit_price": 55.0,
+              "amount": 385.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "batch_01.pdf",
+      "category": "pdf_batch",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-6022",
+          "invoice_date": "2026-10-25",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Litware Systems",
+          "subtotal": 720.0,
+          "tax": 144.0,
+          "total": 864.0,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Shipping pallet",
+              "quantity": 9,
+              "unit_price": 55.0,
+              "amount": 495.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 12,
+              "unit_price": 18.75,
+              "amount": 225.0
+            }
+          ]
+        },
+        {
+          "invoice_number": "INV-2025-1573",
+          "invoice_date": "2026-09-25",
+          "supplier_name": "Pioneer Foods Inc",
+          "customer_name": "Litware Systems",
+          "subtotal": 2863.5,
+          "tax": 143.18,
+          "total": 3006.68,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 9,
+              "unit_price": 45.25,
+              "amount": 407.25
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 3,
+              "unit_price": 310.0,
+              "amount": 930.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 11,
+              "unit_price": 120.0,
+              "amount": 1320.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 11,
+              "unit_price": 18.75,
+              "amount": 206.25
+            }
+          ]
+        },
+        {
+          "invoice_number": "INV-2026-8076",
+          "invoice_date": "2026-10-11",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Litware Systems",
+          "subtotal": 3777.34,
+          "tax": 566.6,
+          "total": 4343.94,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 2,
+              "unit_price": 45.25,
+              "amount": 90.5
+            },
+            {
+              "description": "Office chair",
+              "quantity": 5,
+              "unit_price": 189.0,
+              "amount": 945.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 5,
+              "unit_price": 39.99,
+              "amount": 199.95
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 1,
+              "unit_price": 12.0,
+              "amount": 12.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 11,
+              "unit_price": 229.99,
+              "amount": 2529.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_clean_00.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-7358",
+          "invoice_date": "2025-03-19",
+          "supplier_name": "Orion Medical Supplies",
+          "customer_name": "Contoso Retail",
+          "subtotal": 3884.43,
+          "tax": 776.89,
+          "total": 4661.32,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 6,
+              "unit_price": 45.25,
+              "amount": 271.5
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 4,
+              "unit_price": 39.99,
+              "amount": 159.96
+            },
+            {
+              "description": "Office chair",
+              "quantity": 12,
+              "unit_price": 189.0,
+              "amount": 2268.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 3,
+              "unit_price": 229.99,
+              "amount": 689.97
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 9,
+              "unit_price": 55.0,
+              "amount": 495.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_clean_01.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-4738",
+          "invoice_date": "2026-07-13",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 996.0,
+          "tax": 199.2,
+          "total": 1195.2,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Consulting hour",
+              "quantity": 2,
+              "unit_price": 120.0,
+              "amount": 240.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 4,
+              "unit_price": 189.0,
+              "amount": 756.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_clean_02.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-5414",
+          "invoice_date": "2026-07-17",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 359.0,
+          "tax": 35.9,
+          "total": 394.9,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 7,
+              "unit_price": 24.5,
+              "amount": 171.5
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 10,
+              "unit_price": 18.75,
+              "amount": 187.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_clean_03.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-6479",
+          "invoice_date": "2025-02-26",
+          "supplier_name": "Pioneer Foods Inc",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 3942.91,
+          "tax": 788.58,
+          "total": 4731.49,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 9,
+              "unit_price": 229.99,
+              "amount": 2069.91
+            },
+            {
+              "description": "Office chair",
+              "quantity": 7,
+              "unit_price": 189.0,
+              "amount": 1323.0
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 10,
+              "unit_price": 55.0,
+              "amount": 550.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_clean_04.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-4889",
+          "invoice_date": "2026-01-25",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Wide World Importers",
+          "subtotal": 1836.64,
+          "tax": 91.83,
+          "total": 1928.47,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 7,
+              "unit_price": 45.25,
+              "amount": 316.75
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 9,
+              "unit_price": 120.0,
+              "amount": 1080.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 11,
+              "unit_price": 39.99,
+              "amount": 439.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_clean_05.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-5514",
+          "invoice_date": "2025-09-09",
+          "supplier_name": "Pioneer Foods Inc",
+          "customer_name": "Contoso Retail",
+          "subtotal": 5626.64,
+          "tax": 844.0,
+          "total": 6470.64,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 1,
+              "unit_price": 18.75,
+              "amount": 18.75
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 11,
+              "unit_price": 229.99,
+              "amount": 2529.89
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 7,
+              "unit_price": 12.0,
+              "amount": 84.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 6,
+              "unit_price": 189.0,
+              "amount": 1134.0
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 6,
+              "unit_price": 310.0,
+              "amount": 1860.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_poor_00.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-6994",
+          "invoice_date": "2026-07-26",
+          "supplier_name": "Acme Industrial Supply",
+          "customer_name": "Adventure Works",
+          "subtotal": 519.75,
+          "tax": 25.99,
+          "total": 545.74,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 6,
+              "unit_price": 18.75,
+              "amount": 112.5
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 9,
+              "unit_price": 45.25,
+              "amount": 407.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_poor_01.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-6177",
+          "invoice_date": "2026-06-05",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Adventure Works",
+          "subtotal": 3145.96,
+          "tax": 314.6,
+          "total": 3460.56,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 6,
+              "unit_price": 24.5,
+              "amount": 147.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 4,
+              "unit_price": 229.99,
+              "amount": 919.96
+            },
+            {
+              "description": "Office chair",
+              "quantity": 11,
+              "unit_price": 189.0,
+              "amount": 2079.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_poor_02.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-7801",
+          "invoice_date": "2026-09-11",
+          "supplier_name": "Acme Industrial Supply",
+          "customer_name": "Contoso Retail",
+          "subtotal": 791.25,
+          "tax": 118.69,
+          "total": 909.94,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 7,
+              "unit_price": 18.75,
+              "amount": 131.25
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 12,
+              "unit_price": 55.0,
+              "amount": 660.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_poor_03.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-7732",
+          "invoice_date": "2025-09-27",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Adventure Works",
+          "subtotal": 2199.83,
+          "tax": 219.98,
+          "total": 2419.81,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 9,
+              "unit_price": 39.99,
+              "amount": 359.91
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 8,
+              "unit_price": 229.99,
+              "amount": 1839.92
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_poor_04.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-2382",
+          "invoice_date": "2025-10-03",
+          "supplier_name": "Acme Industrial Supply",
+          "customer_name": "Adventure Works",
+          "subtotal": 4936.38,
+          "tax": 246.82,
+          "total": 5183.2,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 8,
+              "unit_price": 229.99,
+              "amount": 1839.92
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 6,
+              "unit_price": 45.25,
+              "amount": 271.5
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 9,
+              "unit_price": 55.0,
+              "amount": 495.0
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 7,
+              "unit_price": 310.0,
+              "amount": 2170.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 4,
+              "unit_price": 39.99,
+              "amount": 159.96
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "scan_poor_05.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-2637",
+          "invoice_date": "2026-06-09",
+          "supplier_name": "Orion Medical Supplies",
+          "customer_name": "Adventure Works",
+          "subtotal": 5807.91,
+          "tax": 871.19,
+          "total": 6679.1,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 9,
+              "unit_price": 229.99,
+              "amount": 2069.91
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 9,
+              "unit_price": 310.0,
+              "amount": 2790.0
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 9,
+              "unit_price": 12.0,
+              "amount": 108.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 7,
+              "unit_price": 120.0,
+              "amount": 840.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photo_00.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-2156",
+          "invoice_date": "2026-11-05",
+          "supplier_name": "Greenfield Office Co",
+          "customer_name": "Contoso Retail",
+          "subtotal": 545.75,
+          "tax": 109.15,
+          "total": 654.9,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 11,
+              "unit_price": 45.25,
+              "amount": 497.75
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 4,
+              "unit_price": 12.0,
+              "amount": 48.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photo_01.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-8608",
+          "invoice_date": "2026-08-11",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Wide World Importers",
+          "subtotal": 267.0,
+          "tax": 40.05,
+          "total": 307.05,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 6,
+              "unit_price": 24.5,
+              "amount": 147.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 1,
+              "unit_price": 120.0,
+              "amount": 120.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photo_02.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-6037",
+          "invoice_date": "2026-07-05",
+          "supplier_name": "Delta Packaging GmbH",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 2965.24,
+          "tax": 444.79,
+          "total": 3410.03,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Network switch 24-port",
+              "quantity": 8,
+              "unit_price": 310.0,
+              "amount": 2480.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 5,
+              "unit_price": 45.25,
+              "amount": 226.25
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 12,
+              "unit_price": 12.0,
+              "amount": 144.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 4,
+              "unit_price": 18.75,
+              "amount": 75.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 1,
+              "unit_price": 39.99,
+              "amount": 39.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photo_03.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-7144",
+          "invoice_date": "2025-03-04",
+          "supplier_name": "Blue Harbor Logistics",
+          "customer_name": "Adventure Works",
+          "subtotal": 1082.39,
+          "tax": 108.24,
+          "total": 1190.63,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Shipping pallet",
+              "quantity": 11,
+              "unit_price": 55.0,
+              "amount": 605.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 2,
+              "unit_price": 18.75,
+              "amount": 37.5
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 11,
+              "unit_price": 39.99,
+              "amount": 439.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photo_04.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-4784",
+          "invoice_date": "2025-06-11",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Fabrikam Manufacturing",
+          "subtotal": 1689.91,
+          "tax": 84.5,
+          "total": 1774.41,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 2,
+              "unit_price": 39.99,
+              "amount": 79.98
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 7,
+              "unit_price": 229.99,
+              "amount": 1609.93
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "photo_05.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-6565",
+          "invoice_date": "2026-05-26",
+          "supplier_name": "Delta Packaging GmbH",
+          "customer_name": "Fabrikam Manufacturing",
+          "subtotal": 2683.91,
+          "tax": 402.59,
+          "total": 3086.5,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 7,
+              "unit_price": 12.0,
+              "amount": 84.0
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 1,
+              "unit_price": 55.0,
+              "amount": 55.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 9,
+              "unit_price": 229.99,
+              "amount": 2069.91
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 12,
+              "unit_price": 24.5,
+              "amount": 294.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 4,
+              "unit_price": 45.25,
+              "amount": 181.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "image_00.png",
+      "category": "image_png",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-5290",
+          "invoice_date": "2026-05-05",
+          "supplier_name": "Blue Harbor Logistics",
+          "customer_name": "Contoso Retail",
+          "subtotal": 1218.89,
+          "tax": 60.94,
+          "total": 1279.83,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 8,
+              "unit_price": 39.99,
+              "amount": 319.92
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 3,
+              "unit_price": 229.99,
+              "amount": 689.97
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 1,
+              "unit_price": 24.5,
+              "amount": 24.5
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 6,
+              "unit_price": 18.75,
+              "amount": 112.5
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 6,
+              "unit_price": 12.0,
+              "amount": 72.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "image_01.png",
+      "category": "image_png",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-5679",
+          "invoice_date": "2025-11-05",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Litware Systems",
+          "subtotal": 666.23,
+          "tax": 33.31,
+          "total": 699.54,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 11,
+              "unit_price": 18.75,
+              "amount": 206.25
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 2,
+              "unit_price": 229.99,
+              "amount": 459.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "image_02.png",
+      "category": "image_png",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-8505",
+          "invoice_date": "2026-03-02",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Litware Systems",
+          "subtotal": 229.97,
+          "tax": 34.5,
+          "total": 264.47,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 3,
+              "unit_price": 39.99,
+              "amount": 119.97
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 2,
+              "unit_price": 55.0,
+              "amount": 110.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "fax_00.tiff",
+      "category": "image_tiff",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-3393",
+          "invoice_date": "2025-02-12",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Litware Systems",
+          "subtotal": 1084.93,
+          "tax": 108.49,
+          "total": 1193.42,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Office chair",
+              "quantity": 4,
+              "unit_price": 189.0,
+              "amount": 756.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 7,
+              "unit_price": 39.99,
+              "amount": 279.93
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 2,
+              "unit_price": 24.5,
+              "amount": 49.0
+            }
+          ]
+        },
+        {
+          "invoice_number": "INV-2026-3867",
+          "invoice_date": "2026-04-08",
+          "supplier_name": "Delta Packaging GmbH",
+          "customer_name": "Contoso Retail",
+          "subtotal": 1301.5,
+          "tax": 195.23,
+          "total": 1496.73,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 5,
+              "unit_price": 12.0,
+              "amount": 60.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 1,
+              "unit_price": 189.0,
+              "amount": 189.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 5,
+              "unit_price": 120.0,
+              "amount": 600.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 10,
+              "unit_price": 45.25,
+              "amount": 452.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "fax_01.tiff",
+      "category": "image_tiff",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2026-4494",
+          "invoice_date": "2025-08-15",
+          "supplier_name": "Greenfield Office Co",
+          "customer_name": "Contoso Retail",
+          "subtotal": 1170.88,
+          "tax": 234.18,
+          "total": 1405.06,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 2,
+              "unit_price": 12.0,
+              "amount": 24.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 4,
+              "unit_price": 18.75,
+              "amount": 75.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 12,
+              "unit_price": 45.25,
+              "amount": 543.0
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 2,
+              "unit_price": 24.5,
+              "amount": 49.0
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 12,
+              "unit_price": 39.99,
+              "amount": 479.88
+            }
+          ]
+        },
+        {
+          "invoice_number": "INV-2024-8882",
+          "invoice_date": "2026-03-11",
+          "supplier_name": "Blue Harbor Logistics",
+          "customer_name": "Adventure Works",
+          "subtotal": 868.0,
+          "tax": 173.6,
+          "total": 1041.6,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 6,
+              "unit_price": 12.0,
+              "amount": 72.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 5,
+              "unit_price": 120.0,
+              "amount": 600.0
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 8,
+              "unit_price": 24.5,
+              "amount": 196.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sheet_00.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-4788",
+          "invoice_date": "2026-05-10",
+          "supplier_name": "Acme Industrial Supply",
+          "customer_name": "Wide World Importers",
+          "subtotal": 4162.64,
+          "tax": 624.4,
+          "total": 4787.04,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Consulting hour",
+              "quantity": 4,
+              "unit_price": 120.0,
+              "amount": 480.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 1,
+              "unit_price": 18.75,
+              "amount": 18.75
+            },
+            {
+              "description": "Office chair",
+              "quantity": 6,
+              "unit_price": 189.0,
+              "amount": 1134.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 11,
+              "unit_price": 229.99,
+              "amount": 2529.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sheet_01.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-3220",
+          "invoice_date": "2025-08-17",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Contoso Retail",
+          "subtotal": 1937.5,
+          "tax": 193.75,
+          "total": 2131.25,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "Consulting hour",
+              "quantity": 12,
+              "unit_price": 120.0,
+              "amount": 1440.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 10,
+              "unit_price": 18.75,
+              "amount": 187.5
+            },
+            {
+              "description": "Network switch 24-port",
+              "quantity": 1,
+              "unit_price": 310.0,
+              "amount": 310.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sheet_02.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-8741",
+          "invoice_date": "2026-11-06",
+          "supplier_name": "Blue Harbor Logistics",
+          "customer_name": "Litware Systems",
+          "subtotal": 399.5,
+          "tax": 79.9,
+          "total": 479.4,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 8,
+              "unit_price": 45.25,
+              "amount": 362.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 2,
+              "unit_price": 18.75,
+              "amount": 37.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sheet_03.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-4197",
+          "invoice_date": "2026-09-11",
+          "supplier_name": "Greenfield Office Co",
+          "customer_name": "Wide World Importers",
+          "subtotal": 1283.95,
+          "tax": 64.2,
+          "total": 1348.15,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 4,
+              "unit_price": 229.99,
+              "amount": 919.96
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 3,
+              "unit_price": 18.75,
+              "amount": 56.25
+            },
+            {
+              "description": "Ink cartridge black",
+              "quantity": 1,
+              "unit_price": 39.99,
+              "amount": 39.99
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 11,
+              "unit_price": 12.0,
+              "amount": 132.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 3,
+              "unit_price": 45.25,
+              "amount": 135.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "legacy_00.xls",
+      "category": "xls",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-6960",
+          "invoice_date": "2025-03-27",
+          "supplier_name": "Acme Industrial Supply",
+          "customer_name": "Contoso Retail",
+          "subtotal": 637.0,
+          "tax": 127.4,
+          "total": 764.4,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Shipping pallet",
+              "quantity": 5,
+              "unit_price": 55.0,
+              "amount": 275.0
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 8,
+              "unit_price": 45.25,
+              "amount": 362.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "legacy_01.xls",
+      "category": "xls",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-7568",
+          "invoice_date": "2025-02-14",
+          "supplier_name": "Northwind Traders Ltd",
+          "customer_name": "Wide World Importers",
+          "subtotal": 1672.0,
+          "tax": 334.4,
+          "total": 2006.4,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Shipping pallet",
+              "quantity": 11,
+              "unit_price": 55.0,
+              "amount": 605.0
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 2,
+              "unit_price": 12.0,
+              "amount": 24.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 5,
+              "unit_price": 189.0,
+              "amount": 945.0
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 4,
+              "unit_price": 24.5,
+              "amount": 98.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "export_00.csv",
+      "category": "csv",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-2932",
+          "invoice_date": "2025-04-01",
+          "supplier_name": "Delta Packaging GmbH",
+          "customer_name": "Adventure Works",
+          "subtotal": 2135.75,
+          "tax": 106.79,
+          "total": 2242.54,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 5,
+              "unit_price": 24.5,
+              "amount": 122.5
+            },
+            {
+              "description": "Office chair",
+              "quantity": 10,
+              "unit_price": 189.0,
+              "amount": 1890.0
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 3,
+              "unit_price": 18.75,
+              "amount": 56.25
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 1,
+              "unit_price": 12.0,
+              "amount": 12.0
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 1,
+              "unit_price": 55.0,
+              "amount": 55.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "export_01.csv",
+      "category": "csv",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-9970",
+          "invoice_date": "2026-10-13",
+          "supplier_name": "Acme Industrial Supply",
+          "customer_name": "Adventure Works",
+          "subtotal": 645.48,
+          "tax": 32.27,
+          "total": 677.75,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 2,
+              "unit_price": 229.99,
+              "amount": 459.98
+            },
+            {
+              "description": "Laptop stand",
+              "quantity": 1,
+              "unit_price": 45.25,
+              "amount": 45.25
+            },
+            {
+              "description": "Cleaning supplies kit",
+              "quantity": 3,
+              "unit_price": 18.75,
+              "amount": 56.25
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 7,
+              "unit_price": 12.0,
+              "amount": 84.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "export_02.csv",
+      "category": "csv",
+      "expect": "processed",
+      "expect_review": false,
+      "note": "",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-1154",
+          "invoice_date": "2025-08-07",
+          "supplier_name": "Blue Harbor Logistics",
+          "customer_name": "Wide World Importers",
+          "subtotal": 924.92,
+          "tax": 92.49,
+          "total": 1017.41,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 8,
+              "unit_price": 39.99,
+              "amount": 319.92
+            },
+            {
+              "description": "Shipping pallet",
+              "quantity": 11,
+              "unit_price": 55.0,
+              "amount": 605.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "missing_00.pdf",
+      "category": "missing_fields",
+      "expect": "processed",
+      "expect_review": true,
+      "note": "fields absent from the document: customer_name",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-3860",
+          "invoice_date": "2026-05-20",
+          "supplier_name": "Orion Medical Supplies",
+          "customer_name": null,
+          "subtotal": 1327.92,
+          "tax": 199.19,
+          "total": 1527.11,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 8,
+              "unit_price": 39.99,
+              "amount": 319.92
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 8,
+              "unit_price": 120.0,
+              "amount": 960.0
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 4,
+              "unit_price": 12.0,
+              "amount": 48.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "missing_01.pdf",
+      "category": "missing_fields",
+      "expect": "processed",
+      "expect_review": true,
+      "note": "fields absent from the document: tax, currency",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-4296",
+          "invoice_date": "2025-02-01",
+          "supplier_name": "Orion Medical Supplies",
+          "customer_name": "Tailspin Toys",
+          "subtotal": 4297.9,
+          "tax": null,
+          "total": 4727.69,
+          "currency": null,
+          "line_items": [
+            {
+              "description": "Consulting hour",
+              "quantity": 7,
+              "unit_price": 120.0,
+              "amount": 840.0
+            },
+            {
+              "description": "Monitor 27 inch",
+              "quantity": 10,
+              "unit_price": 229.99,
+              "amount": 2299.9
+            },
+            {
+              "description": "Office chair",
+              "quantity": 6,
+              "unit_price": 189.0,
+              "amount": 1134.0
+            },
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 2,
+              "unit_price": 12.0,
+              "amount": 24.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "missing_02.pdf",
+      "category": "missing_fields",
+      "expect": "processed",
+      "expect_review": true,
+      "note": "fields absent from the document: invoice_date",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-8363",
+          "invoice_date": null,
+          "supplier_name": "Greenfield Office Co",
+          "customer_name": "Fabrikam Manufacturing",
+          "subtotal": 3320.5,
+          "tax": 332.05,
+          "total": 3652.55,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Network switch 24-port",
+              "quantity": 10,
+              "unit_price": 310.0,
+              "amount": 3100.0
+            },
+            {
+              "description": "Printer paper A4 (box)",
+              "quantity": 9,
+              "unit_price": 24.5,
+              "amount": 220.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "wrong_total_00.pdf",
+      "category": "math_error",
+      "expect": "processed",
+      "expect_review": true,
+      "note": "total is 50.00 more than subtotal + tax",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-7934",
+          "invoice_date": "2026-02-19",
+          "supplier_name": "Summit Tech Solutions",
+          "customer_name": "Adventure Works",
+          "subtotal": 1719.9,
+          "tax": 171.99,
+          "total": 1941.89,
+          "currency": "EUR",
+          "line_items": [
+            {
+              "description": "Ink cartridge black",
+              "quantity": 10,
+              "unit_price": 39.99,
+              "amount": 399.9
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 11,
+              "unit_price": 120.0,
+              "amount": 1320.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "wrong_total_01.pdf",
+      "category": "math_error",
+      "expect": "processed",
+      "expect_review": true,
+      "note": "total is 50.00 more than subtotal + tax",
+      "invoices": [
+        {
+          "invoice_number": "INV-2024-9349",
+          "invoice_date": "2026-02-22",
+          "supplier_name": "Pioneer Foods Inc",
+          "customer_name": "Contoso Retail",
+          "subtotal": 768.0,
+          "tax": 153.6,
+          "total": 971.6,
+          "currency": "GBP",
+          "line_items": [
+            {
+              "description": "USB-C cable 2m",
+              "quantity": 4,
+              "unit_price": 12.0,
+              "amount": 48.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 6,
+              "unit_price": 120.0,
+              "amount": 720.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "wrong_total_02.pdf",
+      "category": "math_error",
+      "expect": "processed",
+      "expect_review": true,
+      "note": "total is 50.00 more than subtotal + tax",
+      "invoices": [
+        {
+          "invoice_number": "INV-2025-8779",
+          "invoice_date": "2025-07-21",
+          "supplier_name": "Pioneer Foods Inc",
+          "customer_name": "Litware Systems",
+          "subtotal": 2704.0,
+          "tax": 405.6,
+          "total": 3159.6,
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Laptop stand",
+              "quantity": 4,
+              "unit_price": 45.25,
+              "amount": 181.0
+            },
+            {
+              "description": "Consulting hour",
+              "quantity": 10,
+              "unit_price": 120.0,
+              "amount": 1200.0
+            },
+            {
+              "description": "Office chair",
+              "quantity": 7,
+              "unit_price": 189.0,
+              "amount": 1323.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "corrupted_00.pdf",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "note": "",
+      "invoices": []
+    },
+    {
+      "file": "corrupted_01.xlsx",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "note": "",
+      "invoices": []
+    },
+    {
+      "file": "corrupted_02.png",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "note": "",
+      "invoices": []
+    },
+    {
+      "file": "empty_00.csv",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "note": "",
+      "invoices": []
+    }
+  ]
+}

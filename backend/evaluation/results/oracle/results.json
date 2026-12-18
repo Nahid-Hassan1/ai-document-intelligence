@@ -1,0 +1,2682 @@
+{
+  "summary": {
+    "generated_at": "2026-12-18T18:09:39+00:00",
+    "provider": "mock",
+    "model": "oracle",
+    "dataset": {
+      "documents": 55,
+      "invoices": 57,
+      "path": "/home/user/doc-intel/backend/evaluation/dataset"
+    },
+    "field_accuracy": {
+      "invoice_number": 1.0,
+      "invoice_date": 1.0,
+      "supplier_name": 0.9824561403508771,
+      "customer_name": 0.9824561403508771,
+      "subtotal": 1.0,
+      "tax": 1.0,
+      "total": 1.0,
+      "currency": 1.0,
+      "line_items": 0.9473684210526315
+    },
+    "overall_field_accuracy": 0.9902534113060428,
+    "exact_invoice_rate": 0.9298245614035088,
+    "line_item_accuracy": 0.9740932642487047,
+    "hallucinated_values": 0,
+    "missed_values": 2,
+    "wrong_values": 0,
+    "document_success_rate": 1.0,
+    "failure_rate": 0.0,
+    "corrupted_rejected_cleanly": "4/4",
+    "review_recall_on_planted_issues": 1.0,
+    "false_review_rate_on_clean": 0.08888888888888889,
+    "time_ms": {
+      "mean": 375.03921568627453,
+      "p50": 3.0,
+      "p95": 1145.5,
+      "max": 1958
+    },
+    "stage_mean_ms": {
+      "processing": 374.27450980392155,
+      "extraction": 0.09803921568627451,
+      "validation": 0
+    },
+    "throughput_docs_per_min": 171.8590992738995,
+    "total_runtime_s": 19.201776419999987,
+    "llm_calls": 51,
+    "images_sent": 25,
+    "by_category": {
+      "corrupted": {
+        "documents": 4,
+        "success": 1.0,
+        "field_accuracy": null,
+        "mean_ms": 9.5
+      },
+      "csv": {
+        "documents": 3,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 0.3333333333333333
+      },
+      "image_jpg": {
+        "documents": 6,
+        "success": 1.0,
+        "field_accuracy": 0.9259259259259259,
+        "mean_ms": 955
+      },
+      "image_png": {
+        "documents": 3,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 364
+      },
+      "image_tiff": {
+        "documents": 2,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 740
+      },
+      "math_error": {
+        "documents": 3,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 1
+      },
+      "missing_fields": {
+        "documents": 3,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 1
+      },
+      "pdf_batch": {
+        "documents": 2,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 3
+      },
+      "pdf_digital": {
+        "documents": 8,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 1.375
+      },
+      "pdf_multipage": {
+        "documents": 3,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 1
+      },
+      "pdf_scanned": {
+        "documents": 6,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 663.3333333333334
+      },
+      "pdf_scanned_poor": {
+        "documents": 6,
+        "success": 1.0,
+        "field_accuracy": 0.9814814814814815,
+        "mean_ms": 1134.3333333333333
+      },
+      "xls": {
+        "documents": 2,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 1
+      },
+      "xlsx": {
+        "documents": 4,
+        "success": 1.0,
+        "field_accuracy": 1.0,
+        "mean_ms": 2.5
+      }
+    },
+    "errors": [
+      {
+        "file": "scan_poor_04.pdf",
+        "category": "pdf_scanned_poor",
+        "status": "needs_review",
+        "error": null,
+        "missed": [],
+        "wrong": [],
+        "hallucinated": []
+      },
+      {
+        "file": "photo_00.jpg",
+        "category": "image_jpg",
+        "status": "needs_review",
+        "error": null,
+        "missed": [
+          "supplier_name"
+        ],
+        "wrong": [],
+        "hallucinated": []
+      },
+      {
+        "file": "photo_01.jpg",
+        "category": "image_jpg",
+        "status": "needs_review",
+        "error": null,
+        "missed": [
+          "customer_name"
+        ],
+        "wrong": [],
+        "hallucinated": []
+      },
+      {
+        "file": "photo_03.jpg",
+        "category": "image_jpg",
+        "status": "needs_review",
+        "error": null,
+        "missed": [],
+        "wrong": [],
+        "hallucinated": []
+      }
+    ]
+  },
+  "rows": [
+    {
+      "file": "digital_00.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 4,
+      "timings_ms": {
+        "processing": 2,
+        "extraction": 1,
+        "validation": 0,
+        "total": 4
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "digital_01.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "digital_02.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "digital_03.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "digital_04.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "digital_05.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "digital_06.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "digital_07.pdf",
+      "category": "pdf_digital",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "multipage_00.pdf",
+      "category": "pdf_multipage",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "multipage_01.pdf",
+      "category": "pdf_multipage",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "multipage_02.pdf",
+      "category": "pdf_multipage",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "batch_00.pdf",
+      "category": "pdf_batch",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 3,
+      "invoices_found": 3,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        },
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        },
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 3,
+      "timings_ms": {
+        "processing": 2,
+        "extraction": 1,
+        "validation": 0,
+        "total": 3
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "batch_01.pdf",
+      "category": "pdf_batch",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 3,
+      "invoices_found": 3,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        },
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        },
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 3,
+      "timings_ms": {
+        "processing": 2,
+        "extraction": 1,
+        "validation": 0,
+        "total": 3
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_clean_00.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 769,
+      "timings_ms": {
+        "processing": 768,
+        "extraction": 0,
+        "validation": 0,
+        "total": 769
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_clean_01.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 640,
+      "timings_ms": {
+        "processing": 639,
+        "extraction": 0,
+        "validation": 0,
+        "total": 639
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_clean_02.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 625,
+      "timings_ms": {
+        "processing": 624,
+        "extraction": 0,
+        "validation": 0,
+        "total": 625
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_clean_03.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 633,
+      "timings_ms": {
+        "processing": 632,
+        "extraction": 0,
+        "validation": 0,
+        "total": 633
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_clean_04.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 618,
+      "timings_ms": {
+        "processing": 618,
+        "extraction": 0,
+        "validation": 0,
+        "total": 618
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_clean_05.pdf",
+      "category": "pdf_scanned",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 695,
+      "timings_ms": {
+        "processing": 693,
+        "extraction": 0,
+        "validation": 0,
+        "total": 695
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_poor_00.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1121,
+      "timings_ms": {
+        "processing": 1120,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1121
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_poor_01.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1142,
+      "timings_ms": {
+        "processing": 1141,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1142
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_poor_02.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1116,
+      "timings_ms": {
+        "processing": 1115,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1116
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_poor_03.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1161,
+      "timings_ms": {
+        "processing": 1160,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1161
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_poor_04.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": false
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 3,
+          "extra_lines": 2,
+          "exact": false
+        }
+      ],
+      "wall_ms": 1149,
+      "timings_ms": {
+        "processing": 1148,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1149
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "scan_poor_05.pdf",
+      "category": "pdf_scanned_poor",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1117,
+      "timings_ms": {
+        "processing": 1117,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1117
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "photo_00.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": false
+          },
+          "hallucinated": [],
+          "missed": [
+            "supplier_name"
+          ],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 1,
+          "extra_lines": 1,
+          "exact": false
+        }
+      ],
+      "wall_ms": 722,
+      "timings_ms": {
+        "processing": 721,
+        "extraction": 0,
+        "validation": 0,
+        "total": 722
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "photo_01.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [
+            "customer_name"
+          ],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": false
+        }
+      ],
+      "wall_ms": 710,
+      "timings_ms": {
+        "processing": 709,
+        "extraction": 0,
+        "validation": 0,
+        "total": 710
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "photo_02.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1958,
+      "timings_ms": {
+        "processing": 1958,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1958
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "photo_03.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": false
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 1,
+          "extra_lines": 2,
+          "exact": false
+        }
+      ],
+      "wall_ms": 823,
+      "timings_ms": {
+        "processing": 822,
+        "extraction": 0,
+        "validation": 0,
+        "total": 823
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "photo_04.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 768,
+      "timings_ms": {
+        "processing": 767,
+        "extraction": 0,
+        "validation": 0,
+        "total": 768
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "photo_05.jpg",
+      "category": "image_jpg",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 749,
+      "timings_ms": {
+        "processing": 748,
+        "extraction": 0,
+        "validation": 0,
+        "total": 749
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "image_00.png",
+      "category": "image_png",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 369,
+      "timings_ms": {
+        "processing": 368,
+        "extraction": 0,
+        "validation": 0,
+        "total": 369
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "image_01.png",
+      "category": "image_png",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 400,
+      "timings_ms": {
+        "processing": 399,
+        "extraction": 0,
+        "validation": 0,
+        "total": 399
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "image_02.png",
+      "category": "image_png",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 323,
+      "timings_ms": {
+        "processing": 322,
+        "extraction": 0,
+        "validation": 0,
+        "total": 323
+      },
+      "used_ocr": true,
+      "images_sent": 1,
+      "llm_calls": 1
+    },
+    {
+      "file": "fax_00.tiff",
+      "category": "image_tiff",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 2,
+      "invoices_found": 2,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        },
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 746,
+      "timings_ms": {
+        "processing": 745,
+        "extraction": 1,
+        "validation": 0,
+        "total": 746
+      },
+      "used_ocr": true,
+      "images_sent": 2,
+      "llm_calls": 1
+    },
+    {
+      "file": "fax_01.tiff",
+      "category": "image_tiff",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 2,
+      "invoices_found": 2,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        },
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 734,
+      "timings_ms": {
+        "processing": 732,
+        "extraction": 1,
+        "validation": 0,
+        "total": 734
+      },
+      "used_ocr": true,
+      "images_sent": 2,
+      "llm_calls": 1
+    },
+    {
+      "file": "sheet_00.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 4,
+      "timings_ms": {
+        "processing": 4,
+        "extraction": 0,
+        "validation": 0,
+        "total": 4
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "sheet_01.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 2,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 2
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "sheet_02.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 2,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 2
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "sheet_03.xlsx",
+      "category": "xlsx",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 2,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 2
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "legacy_00.xls",
+      "category": "xls",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "legacy_01.xls",
+      "category": "xls",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "export_00.csv",
+      "category": "csv",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 5,
+          "lines_correct": 5,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "export_01.csv",
+      "category": "csv",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 0,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 0
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "export_02.csv",
+      "category": "csv",
+      "expect": "processed",
+      "expect_review": false,
+      "status": "completed",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": false,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 0,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 0
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "missing_00.pdf",
+      "category": "missing_fields",
+      "expect": "processed",
+      "expect_review": true,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "missing_01.pdf",
+      "category": "missing_fields",
+      "expect": "processed",
+      "expect_review": true,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 4,
+          "lines_correct": 4,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 1,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "missing_02.pdf",
+      "category": "missing_fields",
+      "expect": "processed",
+      "expect_review": true,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "wrong_total_00.pdf",
+      "category": "math_error",
+      "expect": "processed",
+      "expect_review": true,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "wrong_total_01.pdf",
+      "category": "math_error",
+      "expect": "processed",
+      "expect_review": true,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 2,
+          "lines_correct": 2,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "wrong_total_02.pdf",
+      "category": "math_error",
+      "expect": "processed",
+      "expect_review": true,
+      "status": "needs_review",
+      "error": null,
+      "error_stage": null,
+      "success": true,
+      "invoices_expected": 1,
+      "invoices_found": 1,
+      "flagged_review": true,
+      "comparisons": [
+        {
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true,
+            "line_items": true
+          },
+          "hallucinated": [],
+          "missed": [],
+          "wrong": [],
+          "lines_total": 3,
+          "lines_correct": 3,
+          "extra_lines": 0,
+          "exact": true
+        }
+      ],
+      "wall_ms": 1,
+      "timings_ms": {
+        "processing": 0,
+        "extraction": 0,
+        "validation": 0,
+        "total": 1
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 1
+    },
+    {
+      "file": "corrupted_00.pdf",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "status": "failed",
+      "error": "corrupted_file",
+      "error_stage": "processing",
+      "success": true,
+      "invoices_expected": 0,
+      "invoices_found": 0,
+      "flagged_review": false,
+      "comparisons": [],
+      "wall_ms": 38,
+      "timings_ms": {
+        "processing": 38
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 0
+    },
+    {
+      "file": "corrupted_01.xlsx",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "status": "failed",
+      "error": "corrupted_file",
+      "error_stage": "processing",
+      "success": true,
+      "invoices_expected": 0,
+      "invoices_found": 0,
+      "flagged_review": false,
+      "comparisons": [],
+      "wall_ms": 0,
+      "timings_ms": {
+        "processing": 0
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 0
+    },
+    {
+      "file": "corrupted_02.png",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "status": "failed",
+      "error": "corrupted_file",
+      "error_stage": "processing",
+      "success": true,
+      "invoices_expected": 0,
+      "invoices_found": 0,
+      "flagged_review": false,
+      "comparisons": [],
+      "wall_ms": 0,
+      "timings_ms": {
+        "processing": 0
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 0
+    },
+    {
+      "file": "empty_00.csv",
+      "category": "corrupted",
+      "expect": "failed",
+      "expect_review": false,
+      "status": "failed",
+      "error": "empty_file",
+      "error_stage": "processing",
+      "success": true,
+      "invoices_expected": 0,
+      "invoices_found": 0,
+      "flagged_review": false,
+      "comparisons": [],
+      "wall_ms": 0,
+      "timings_ms": {
+        "processing": 0
+      },
+      "used_ocr": false,
+      "images_sent": 0,
+      "llm_calls": 0
+    }
+  ]
+}

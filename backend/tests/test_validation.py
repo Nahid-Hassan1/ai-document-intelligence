@@ -103,3 +103,9 @@ def test_rounding_within_tolerance_is_accepted():
     truth = samples.make_invoice(5)
     r = validate_invoice(_inv(truth, total=round(truth.total + 0.01, 2)), today=TODAY)
     assert "total_mismatch" not in _codes(r)
+
+
+def test_incomplete_line_is_flagged():
+    inv = _inv()
+    inv.line_items[0].quantity = None
+    assert "line_incomplete" in _codes(validate_invoice(inv, today=TODAY))

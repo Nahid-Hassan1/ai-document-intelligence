@@ -1,0 +1,16 @@
+Invoice Number,INV-2025-2932
+Invoice Date,2025-04-01
+Supplier,Delta Packaging GmbH
+Customer,Adventure Works
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Printer paper A4 (box),5,24.5,122.5
+Office chair,10,189.0,1890.0
+Cleaning supplies kit,3,18.75,56.25
+USB-C cable 2m,1,12.0,12.0
+Shipping pallet,1,55.0,55.0
+
+,,Subtotal,2135.75
+,,Tax,106.79
+,,Total,2242.54
