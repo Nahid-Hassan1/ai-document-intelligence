@@ -64,3 +64,28 @@ validation_settings = ValidationSettings()
 def llm_settings() -> LLMSettings:
     """Read lazily so tests and the API can change provider via env without re-importing."""
     return LLMSettings()
+
+
+@dataclass(frozen=True)
+class AppSettings:
+    database_url: str = field(default_factory=lambda: os.environ.get(
+        "DATABASE_URL", "postgresql+psycopg://docintel:docintel@localhost:5432/docintel"))
+    redis_url: str = field(default_factory=lambda: os.environ.get("REDIS_URL", "redis://localhost:6379/0"))
+    # "rq" = background worker via Redis (production). "sync" = run in-process (tests, quick demos).
+    queue_mode: str = field(default_factory=lambda: os.environ.get("QUEUE_MODE", "rq"))
+    storage_dir: str = field(default_factory=lambda: os.environ.get("STORAGE_DIR", "./storage"))
+    # Empty API_KEY disables auth (local development only); always set it in production.
+    api_key: str = field(default_factory=lambda: os.environ.get("API_KEY", ""))
+    cors_origins: tuple[str, ...] = field(default_factory=lambda: tuple(
+        o.strip() for o in os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()))
+    max_files_per_upload: int = field(default_factory=lambda: _env_int("MAX_FILES_PER_UPLOAD", 50))
+    job_timeout_s: int = field(default_factory=lambda: _env_int("JOB_TIMEOUT_S", 3600))
+    embedding_provider: str = field(default_factory=lambda: os.environ.get("EMBEDDING_PROVIDER", "gemini").lower())
+    gemini_embedding_model: str = field(default_factory=lambda: os.environ.get("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001"))
+
+
+EMBEDDING_DIM = 768
+
+
+def app_settings() -> AppSettings:
+    return AppSettings()
