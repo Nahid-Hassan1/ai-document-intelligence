@@ -75,6 +75,18 @@ directed and reviewed by the candidate. This file records how AI was used, as th
 11. **Docker.** One `docker compose up` starts PostgreSQL, Redis, the API, two workers and the
     web app. The backend image uses Ubuntu 24.04 so Tesseract and Python match the versions
     the tests ran on.
+12. **First run with a real Gemini key (on the candidate's Mac).** The setup check (`check_llm`)
+    surfaced real-world problems the mocked tests could not:
+    - A bug in the check itself (the model list was read after the client was closed).
+    - Gemini 3.x Flash models "think" at a high level by default: a one-line invoice took 115 s.
+      Added `GEMINI_THINKING_LEVEL` (default `low`) and, for 2.x models, a thinking budget.
+    - Repeated `504 Deadline expired` errors. To find the cause, the check now times a tiny request
+      separately and reports finish reason and token counts. Even the tiny request timed out, which
+      showed it was server capacity for that model, not our prompt or schema.
+    - Added `LLM_MAX_OUTPUT_TOKENS` and a retryable "answer cut off" error as a guard against
+      runaway JSON output.
+    - `gemini-2.5-flash` is retired for new keys. `gemini-3.5-flash-lite` answered in 1.2 s (tiny)
+      and 1.5 s (invoice) and became the default model.
 
 ## Tools used
 

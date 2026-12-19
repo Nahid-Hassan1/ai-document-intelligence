@@ -99,7 +99,7 @@ The main ones:
 | Variable | Default | Purpose |
 |---|---|---|
 | `LLM_PROVIDER` | `gemini` | `gemini`, `anthropic`, `ollama` or `mock` |
-| `GEMINI_API_KEY` / `GEMINI_MODEL` | (none) / `gemini-3.8-flash` | Gemini key and model (`check_llm` lists the models your key can use) |
+| `GEMINI_API_KEY` / `GEMINI_MODEL` | (none) / `gemini-3.5-flash-lite` | Gemini key and model (`check_llm` lists the models your key can use) |
 | `EMBEDDING_PROVIDER` | `gemini` | `gemini`, or `hash` (offline, basic) |
 | `API_KEY` | (none) | Required `X-API-Key` for the REST API; also used by the web proxy |
 | `LLM_VISION` | `true` | Send scanned-page images with the OCR text |
