@@ -11,6 +11,7 @@ import sys
 
 from .config import app_settings, llm_settings
 from .extraction.extractor import InvoiceExtractor
+from .extraction.providers import get_provider
 from .processing import process_document
 from .search.embeddings import get_embedder
 
@@ -35,14 +36,27 @@ def main() -> int:
                 print(f"!! GEMINI_MODEL={s.gemini_model} is not in that list. Set GEMINI_MODEL in .env to one of them.")
         except Exception as exc:  # noqa: BLE001
             print(f"!! Could not list models: {exc}")
+    provider = get_provider()
+    if hasattr(provider, "last_call"):
+        # A tiny request first: separates "the model/network is slow" from "extraction is slow".
+        try:
+            provider.generate_json("Answer in JSON.", 'Return {"ok": true}.',
+                                   {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"]})
+            print(f"Speed test (tiny request): {provider.last_call}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"!! Speed test failed: {exc}")
     try:
-        result = InvoiceExtractor().extract(process_document("check.csv", SAMPLE))
+        result = InvoiceExtractor(provider=provider).extract(process_document("check.csv", SAMPLE))
         inv = result.invoices[0].simple() if result.invoices else {}
         good = inv.get("invoice_number") == "INV-CHECK-1" and inv.get("total") == 22.0
         print(f"Extraction test with {result.model}: {'PASS' if good else 'UNEXPECTED RESULT'} ({result.duration_ms} ms)")
+        if hasattr(provider, "last_call"):
+            print(f"  last request: {provider.last_call}")
         ok &= good
     except Exception as exc:  # noqa: BLE001
         print(f"!! Extraction test failed: {exc}")
+        if hasattr(provider, "last_call"):
+            print(f"  last request: {provider.last_call}")
         ok = False
     try:
         vec = get_embedder().embed(["office chairs"], query=True)[0]

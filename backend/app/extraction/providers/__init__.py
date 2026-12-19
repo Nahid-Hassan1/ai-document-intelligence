@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 
@@ -37,6 +38,9 @@ class GeminiProvider(LLMProvider):
 
         self.model = s.gemini_model
         self.thinking_level = s.gemini_thinking_level
+        self.max_output_tokens = s.max_output_tokens
+        self.use_schema = s.gemini_use_schema
+        self.last_call: dict = {}  # timing/token diagnostics of the latest request (shown by check_llm)
         self._client = genai.Client(api_key=s.gemini_api_key, http_options={"timeout": int(s.timeout_s * 1000)})
 
     def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
@@ -44,6 +48,9 @@ class GeminiProvider(LLMProvider):
 
         contents: list = [types.Part.from_bytes(data=img, mime_type="image/jpeg") for img in images or []]
         contents.append(user)
+        if not self.use_schema:
+            system = f"{system}\n\nReturn JSON that matches this JSON schema exactly:\n{json.dumps(schema)}"
+        started = time.monotonic()
         try:
             resp = self._client.models.generate_content(
                 model=self.model,
@@ -51,8 +58,9 @@ class GeminiProvider(LLMProvider):
                 config=types.GenerateContentConfig(
                     system_instruction=system,
                     response_mime_type="application/json",
-                    response_json_schema=schema,
+                    response_json_schema=schema if self.use_schema else None,
                     temperature=0,
+                    max_output_tokens=self.max_output_tokens,
                     thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level.upper())
                     if self.thinking_level else None,
                 ),
@@ -61,6 +69,17 @@ class GeminiProvider(LLMProvider):
             raise LLMError(f"Gemini error {exc.code}: {exc.message}", retryable=exc.code in (429, 500, 502, 503, 504)) from exc
         except Exception as exc:  # network/timeouts
             raise LLMError(f"Gemini request failed: {exc}", retryable=True) from exc
+        usage = getattr(resp, "usage_metadata", None)
+        candidates = getattr(resp, "candidates", None) or []
+        finish = str(getattr(candidates[0], "finish_reason", "") or "") if candidates else ""
+        self.last_call = {
+            "seconds": round(time.monotonic() - started, 1),
+            "finish_reason": finish.rsplit(".", 1)[-1],
+            "output_tokens": getattr(usage, "candidates_token_count", None),
+            "thinking_tokens": getattr(usage, "thoughts_token_count", None),
+        }
+        if "MAX_TOKENS" in finish:
+            raise LLMError(f"Gemini answer was cut off at {self.max_output_tokens} tokens.", retryable=True)
         if not resp.text:
             raise LLMError("Gemini returned an empty response.", retryable=True)
         return resp.text

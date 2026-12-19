@@ -47,6 +47,12 @@ class LLMSettings:
     # minute or more. Field extraction needs little reasoning, so default to "low". Leave empty to
     # use the model's own default (needed for older models without thinking levels).
     gemini_thinking_level: str = field(default_factory=lambda: os.getenv("GEMINI_THINKING_LEVEL", "low").strip())
+    # Hard cap on the answer length. Constrained JSON output can occasionally loop (repeating the
+    # same item) until it hits the model's limit, which looks like a timeout. The cap stops that early.
+    max_output_tokens: int = field(default_factory=lambda: _env_int("LLM_MAX_OUTPUT_TOKENS", 8192))
+    # true: Gemini enforces the JSON schema server-side. false: the schema goes in the prompt and
+    # Gemini only guarantees valid JSON (our own validation still checks the shape).
+    gemini_use_schema: bool = field(default_factory=lambda: os.environ.get("GEMINI_USE_SCHEMA", "true").lower() in ("1", "true", "yes"))
     max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 3))
     # Text longer than this is split into chunks before extraction (keeps 1000-page PDFs workable).
     max_chars_per_call: int = field(default_factory=lambda: _env_int("LLM_MAX_CHARS", 60000))

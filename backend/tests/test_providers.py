@@ -55,6 +55,29 @@ def test_gemini_empty_answer_is_retryable():
     assert exc.value.retryable
 
 
+def test_gemini_caps_output_and_cut_off_answer_is_retryable():
+    class Models(_FakeGeminiModels):
+        def generate_content(self, **kwargs):
+            self.kwargs = kwargs
+            return SimpleNamespace(text='{"invoices": [', candidates=[SimpleNamespace(finish_reason="FinishReason.MAX_TOKENS")],
+                                   usage_metadata=SimpleNamespace(candidates_token_count=8192, thoughts_token_count=10))
+    p = GeminiProvider(LLMSettings(gemini_api_key="k", max_output_tokens=8192))
+    p._client = SimpleNamespace(models=Models(None))
+    with pytest.raises(LLMError) as exc:
+        p.generate_json("S", "U", SCHEMA)
+    assert exc.value.retryable and p._client.models.kwargs["config"].max_output_tokens == 8192
+    assert p.last_call["finish_reason"] == "MAX_TOKENS" and p.last_call["output_tokens"] == 8192
+
+
+def test_gemini_schema_in_prompt_mode():
+    p = GeminiProvider(LLMSettings(gemini_api_key="k", gemini_use_schema=False))
+    p._client = SimpleNamespace(models=_FakeGeminiModels('{"invoices": []}'))
+    p.generate_json("SYS", "U", SCHEMA)
+    cfg = p._client.models.kwargs["config"]
+    assert cfg.response_json_schema is None and '"invoices"' in cfg.system_instruction
+    assert cfg.response_mime_type == "application/json"
+
+
 # ---- Claude ---------------------------------------------------------------------------
 class _FakeMessages:
     def __init__(self, content):
