@@ -1,7 +1,7 @@
 # Test results
 
-**99 automated tests, 99 passed, 0 failed, 0 skipped. Line coverage 88%.**
-Run on 2026-12-18 (Python 3.13, PostgreSQL 16 + pgvector 0.6, Tesseract 5.3.4), in 17 s.
+**116 automated tests, 116 passed, 0 failed, 0 skipped. Line coverage 88%.**
+Run on 2026-12-19 (Python 3.13, PostgreSQL 16 + pgvector 0.6, Tesseract 5.3.4), in 17 s.
 
 Raw output: [`test-results/pytest-output.txt`](test-results/pytest-output.txt) ·
 JUnit XML: [`test-results/junit.xml`](test-results/junit.xml) ·
@@ -14,7 +14,7 @@ Frontend checks: [`test-results/frontend-checks.txt`](test-results/frontend-chec
 | Document processing | `test_processing.py` | 26 | Digital PDFs use the text layer; 10-page and 1000-page PDFs; page limit; mixed digital and scanned PDF only OCRs scanned pages; wrong extension detected from content |
 | OCR | `test_processing.py`, `test_pipeline.py` | (incl.) | Scanned PDF, PNG, JPG, multi-page TIFF; low-resolution, blurred, rotated, noisy, heavily compressed photo; blank scan |
 | Spreadsheet parsing | `test_processing.py` | (incl.) | XLSX with several sheets, legacy XLS, CSV with `;` separators and Windows encoding, numbers kept exact |
-| AI extraction | `test_extraction.py`, `test_providers.py` | 32 | All 9 fields to JSON; invented values discarded; missing fields stay null; currency must be supported by the document; date normalisation; European number formats; retries; JSON repair; long documents chunked and merged; vision for scanned pages; request shape and error mapping for Gemini, Claude and Ollama |
+| AI extraction | `test_extraction.py`, `test_providers.py` | 49 | All 9 fields to JSON; ambiguous day/month dates (03/09/2026); invented values discarded; missing fields stay null; currency must be supported by the document; date normalisation; European number formats; retries; JSON repair; long documents chunked and merged; vision for scanned pages; request shape and error mapping for Gemini, Claude and Ollama; Gemini backup model on overload, answer-length cap and thinking settings |
 | Validation | `test_validation.py` | 14 | Missing fields; total and subtotal mismatches; line math; negative and excessive values; future dates; duplicates (same number and supplier) and possible duplicates; low confidence; rounding tolerance; incomplete lines |
 | API endpoints | `test_api.py` | 11 | Auth; multi-file upload; per-file rejection; status and history; results; reprocessing failed jobs; identical-file and duplicate-invoice detection; audited corrections with re-validation; keyword, semantic and hybrid search; compare and reconcile endpoints; stats; download |
 | Failure scenarios | across files | (incl.) | Corrupted PDF, XLSX and PNG; empty file; password-protected PDF; unsupported types; oversized file; LLM outage; bad API key; invalid corrections |

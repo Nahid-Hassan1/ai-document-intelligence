@@ -3,10 +3,10 @@
 This report measures the system on a **labeled dataset**, using the brief's metrics: extraction
 accuracy, processing time, document success rate and failure rate.
 
-> **Status:** the evaluation harness, the dataset and the pipeline-ceiling run below are final.
-> The **real-model run (Gemini)** is run with the candidate's own API key; its report is
-> generated at [`backend/evaluation/results/gemini/report.md`](../backend/evaluation/results/gemini/report.md)
-> and its headline numbers are copied into the table at the end of this page.
+> **Headline (real model, Gemini `gemini-3.5-flash-lite`, 2026-12-19):** 98.4% field accuracy,
+> 100% document success, 0% failure rate, **0 wrong values and 0 hallucinated values**. Every value
+> the system could not read was left empty and the invoice was flagged for review.
+> Full report: [`backend/evaluation/results/gemini/report.md`](../backend/evaluation/results/gemini/report.md).
 
 ## Dataset
 
@@ -90,15 +90,42 @@ docker compose run --rm -v ./backend/evaluation:/app/evaluation api python -m ev
 
 On Linux hosts, add `--user "$(id -u)"` after `run` so the container can write the results folder. Docker Desktop on Mac and Windows does not need it.
 
+Run on the candidate's MacBook Air (Docker Desktop), 2026-12-19, free-tier API key.
+
 | Metric | Value |
 |---|---|
-| Model | _to be filled from results/gemini/report.md_ |
-| Overall field accuracy | _pending_ |
-| Invoices with every field correct | _pending_ |
-| Document success rate | _pending_ |
-| Failure rate | _pending_ |
-| Hallucinated values | _pending_ |
-| Processing time mean / p50 / p95 | _pending_ |
+| Model | `gemini-3.5-flash-lite`, backup `gemini-3.1-flash-lite` (used automatically when the main model was overloaded) |
+| Overall field accuracy (9 fields) | **98.4%** |
+| Invoices with every field correct | 89.5% |
+| Line-item accuracy | 96.9% |
+| Document success rate | **100.0%** |
+| Failure rate | 0.0% |
+| Corrupted files rejected cleanly | 4/4 |
+| Wrong values / hallucinated values | **0 / 0** |
+| Missed values (left empty, flagged for review) | 4 |
+| Review recall on planted problems / false-review rate | 100% / 13.3% |
+| Processing time mean / p50 / p95 | 4.9 s / 2.9 s / 9.6 s per document |
+| Throughput (one worker, sequential, incl. API wait) | 7.1 documents/min |
+
+Field accuracy: invoice number, date, subtotal, tax and total 100%; supplier and customer 98.2%;
+currency 96.5%; line items 93.0%. By format, every category is at 100% except phone photos (88.9%),
+poor scans (98.1%) and one digital PDF whose line items were flagged for review.
+
+### What the real-model runs found, and what was fixed
+
+The evaluation was run three times on the same dataset. The first two runs exposed problems that
+the mocked tests could not; each was fixed in code, covered by new tests, and re-measured.
+
+| Run | Field accuracy | Success | Problem found | Fix |
+|---|---|---|---|---|
+| 1 | 94.2% | 96.4% | 3 wrong dates: `03/09/2026` read as 9 March instead of 3 September. 2 documents failed because Gemini returned "high demand" (503) for longer than the retry window. | Ambiguous day/month dates are resolved from other dates in the same document, else the configured `DATE_ORDER` (or sent to review with `auto`). Retries extended to ~60 s. |
+| 2 | 89.3% | 96.4% | Gemini stayed overloaded for over a minute on 2 documents (5 invoices), so they still failed. | The provider switches at once to a backup model (`GEMINI_FALLBACK_MODELS`) on 429/5xx. |
+| 3 | **98.4%** | **100%** | Remaining misses are on phone photos: a supplier name, a customer name and two currencies could not be confirmed against the OCR text, so they were discarded and the invoice flagged for review. | Intended behaviour: the grounding layer prefers an empty, flagged field over an unverified value. |
+
+Earlier setup findings (before the evaluation could run): Gemini 3.x models think at a high level
+by default (115 s for a one-line invoice, fixed with `GEMINI_THINKING_LEVEL=low`), and the newest
+models returned repeated 504s on the free tier, which is why `gemini-3.5-flash-lite` is the default.
+See [AI_USAGE.md](AI_USAGE.md).
 
 `--sleep 4` spaces requests to stay within free-tier rate limits. It is excluded from the
 per-document times but included in the overall runtime.

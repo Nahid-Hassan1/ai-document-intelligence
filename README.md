@@ -10,8 +10,8 @@ app. It also cross-verifies PDF against PDF and PDF against Excel.
 | | |
 |---|---|
 | **Stack** | Python 3.12 · FastAPI · Tesseract 5 + OpenCV · Gemini / Claude / Ollama · PostgreSQL 16 + pgvector · Redis + RQ · Next.js 16 (React 19) · Docker Compose |
-| **Tests** | 99 automated tests, all passing, 88% line coverage ([results](docs/TEST_RESULTS.md)) |
-| **Evaluation** | 55 labeled documents / 57 invoices across every format ([report](docs/EVALUATION.md)) |
+| **Tests** | 116 automated tests, all passing, 88% line coverage ([results](docs/TEST_RESULTS.md)) |
+| **Evaluation** | 55 labeled documents / 57 invoices across every format. With Gemini (gemini-3.5-flash-lite): **98.4% field accuracy, 100% document success, 0 wrong values, 0 hallucinated values**; every miss was flagged for review ([report](docs/EVALUATION.md)) |
 | **Docs** | [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE.md) · [AI prompts](docs/AI_PROMPTS.md) · [AI-assisted development disclosure](docs/AI_USAGE.md) |
 
 ---
@@ -114,7 +114,7 @@ The main ones:
 ```bash
 cd backend
 pip install -r requirements-dev.txt   # needs Tesseract and PostgreSQL+pgvector installed locally
-pytest --cov=app                      # 99 tests; API tests use the docintel_test database
+pytest --cov=app                      # 116 tests; API tests use the docintel_test database
 
 python -m evaluation.build_dataset    # (re)build the labeled dataset
 python -m evaluation.run_eval --provider gemini --sleep 4   # measured metrics -> evaluation/results/

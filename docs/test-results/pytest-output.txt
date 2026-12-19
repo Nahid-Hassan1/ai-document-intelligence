@@ -1,5 +1,20 @@
-........................................................................ [ 72%]
-...........................                                              [100%]
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/doc-intel/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collected 116 items
+
+tests/test_api.py ...........                                            [  9%]
+tests/test_extraction.py ..............................                  [ 35%]
+tests/test_pipeline.py ..........                                        [ 43%]
+tests/test_processing.py ..........................                      [ 66%]
+tests/test_providers.py ...................                              [ 82%]
+tests/test_validation.py ..............                                  [ 94%]
+tests/test_verification.py ......                                        [100%]
+
+----- generated xml file: /home/user/doc-intel/docs/test-results/junit.xml -----
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.13.18-final-0 _______________
 
@@ -8,15 +23,15 @@ Name                                   Stmts   Miss  Cover
 app/__init__.py                            0      0   100%
 app/api/__init__.py                        0      0   100%
 app/api/schemas.py                       137      0   100%
-app/check_llm.py                          40     40     0%
-app/config.py                             61      4    93%
+app/check_llm.py                          56     56     0%
+app/config.py                             66      4    94%
 app/db/__init__.py                        21      0   100%
 app/db/models.py                         124      0   100%
 app/extraction/__init__.py                 0      0   100%
 app/extraction/extractor.py              104      4    96%
-app/extraction/grounding.py              175     20    89%
+app/extraction/grounding.py              207     20    90%
 app/extraction/prompts.py                  5      0   100%
-app/extraction/providers/__init__.py     103     10    90%
+app/extraction/providers/__init__.py     145     10    93%
 app/extraction/schema.py                  49      0   100%
 app/main.py                              184     27    85%
 app/pipeline.py                           41      0   100%
@@ -35,5 +50,5 @@ app/validation/__init__.py               117     11    91%
 app/verification/__init__.py             123      6    95%
 app/worker.py                             13     13     0%
 ----------------------------------------------------------
-TOTAL                                   2331    270    88%
-99 passed in 16.96s
+TOTAL                                   2426    286    88%
+============================= 116 passed in 17.02s =============================

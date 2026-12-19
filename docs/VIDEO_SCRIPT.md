@@ -92,14 +92,16 @@ Speak slowly. The words in quotes are a guide: say them in your own way.
 
 ### 9. Tests and evaluation (60 s)
 **Show:** `docs/TEST_RESULTS.md`.
-> "There are 99 automated tests covering processing, OCR, spreadsheets, AI extraction, validation,
+> "There are 116 automated tests covering processing, OCR, spreadsheets, AI extraction, validation,
 > the API and failure scenarios, all passing, with 88 percent code coverage."
 
 **Show:** `docs/EVALUATION.md` and the Gemini report.
 > "I evaluated it on a labeled dataset of 55 documents in every format, including poor scans and
-> broken files. With Gemini, field accuracy was [say the number], the document success rate was
-> [number], and the system produced [number] hallucinated values. The evaluation also found three
-> real accuracy problems, which I fixed."
+> broken files. With Gemini, field accuracy was 98.4 percent, every document was processed
+> successfully, and the system produced zero wrong and zero made-up values. Anything it couldn't
+> confirm, it left empty and flagged for human review. The real-model runs also exposed problems,
+> like dates such as 03/09 that can mean March or September, and Google's servers being overloaded,
+> and I fixed each one and re-measured."
 
 ### 10. AI usage and close (30 s)
 **Show:** `docs/AI_USAGE.md`.
