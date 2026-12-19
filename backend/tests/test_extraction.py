@@ -227,3 +227,37 @@ def test_adjacent_table_columns_are_not_merged_into_one_number():
     nums = numbers_in("Office chair 3 189,00 567,00")
     assert {to_decimal(3), to_decimal(189), to_decimal(567)} <= nums
     assert to_decimal(3189) in nums  # the thousands-separator reading is kept too
+
+
+def _date_only(value):
+    from app.extraction.schema import InvoiceExtraction
+    inv = InvoiceExtraction.model_validate({"invoice_date": {"value": value, "confidence": 0.95, "evidence": None}})
+    return inv
+
+
+@pytest.mark.parametrize("text,model_says,expected,confidence_low", [
+    # Ambiguous and no other hint: keep the guess, lower confidence so it goes to review.
+    ("Invoice Date: 03/09/2026", "2026-03-09", "2026-03-09", True),
+    # Another date in the document proves day-first: the model's month-first guess is corrected.
+    ("Invoice Date: 03/09/2026\nDue Date: 25/09/2026", "2026-03-09", "2026-09-03", False),
+    # ...and month-first.
+    ("Invoice Date: 03/09/2026\nDue Date: 09/25/2026", "2026-09-03", "2026-03-09", False),
+    # Unambiguous forms are left alone.
+    ("Invoice Date: 25/09/2026", "2026-09-25", "2026-09-25", False),
+    ("Invoice Date: 3 September 2026", "2026-09-03", "2026-09-03", False),
+    ("Invoice Date: 05/05/2026", "2026-05-05", "2026-05-05", False),
+])
+def test_ambiguous_day_month_dates(text, model_says, expected, confidence_low):
+    from app.extraction.grounding import ground_invoice
+    inv = ground_invoice(_date_only(model_says), text)
+    assert inv.invoice_date.value == expected
+    assert (inv.invoice_date.confidence <= 0.5) is confidence_low
+
+
+@pytest.mark.parametrize("order,expected,low", [("dmy", "2026-09-03", False), ("mdy", "2026-03-09", False),
+                                                ("auto", "2026-03-09", True)])
+def test_configured_date_order_resolves_ambiguous_dates(order, expected, low):
+    from app.extraction.grounding import ground_invoice
+    inv = ground_invoice(_date_only("2026-03-09"), "Invoice Date: 03/09/2026", date_order=order)
+    assert inv.invoice_date.value == expected
+    assert (inv.invoice_date.confidence <= 0.5) is low

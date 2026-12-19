@@ -1,6 +1,6 @@
 # Evaluation report — mock / oracle
 
-Generated 2026-12-18T18:09:39+00:00 on 55 labeled documents containing 57 invoices.
+Generated 2026-12-19T09:26:45+00:00 on 55 labeled documents containing 57 invoices.
 
 > **Pipeline ceiling run.** The LLM was replaced by an oracle that returns the labeled values,
 > so these numbers measure OCR, grounding and validation only. They are **not** AI extraction accuracy.
@@ -19,10 +19,10 @@ Generated 2026-12-18T18:09:39+00:00 on 55 labeled documents containing 57 invoic
 | Missed values / wrong values | 2 / 0 |
 | Review flag raised on planted problems (recall) | 100.0% |
 | Review flag raised on clean invoices (false-review rate) | 8.9% |
-| Processing time per document: mean / p50 / p95 | 375 / 3 / 1146 ms |
-| Mean time per stage: processing / extraction / validation | 374 / 0 / 0 ms |
+| Processing time per document: mean / p50 / p95 | 359 / 3 / 1090 ms |
+| Mean time per stage: processing / extraction / validation | 358 / 0 / 0 ms |
 | LLM calls / page images sent | 51 / 25 |
-| Throughput (single worker, sequential) | 171.9 documents/min |
+| Throughput (single worker, sequential) | 179.4 documents/min |
 
 ## Accuracy per field
 
@@ -44,18 +44,18 @@ Generated 2026-12-18T18:09:39+00:00 on 55 labeled documents containing 57 invoic
 |---|---|---|---|---|
 | corrupted | 4 | 100.0% | n/a | 10 ms |
 | csv | 3 | 100.0% | 100.0% | 0 ms |
-| image_jpg | 6 | 100.0% | 92.6% | 955 ms |
-| image_png | 3 | 100.0% | 100.0% | 364 ms |
-| image_tiff | 2 | 100.0% | 100.0% | 740 ms |
+| image_jpg | 6 | 100.0% | 92.6% | 868 ms |
+| image_png | 3 | 100.0% | 100.0% | 337 ms |
+| image_tiff | 2 | 100.0% | 100.0% | 724 ms |
 | math_error | 3 | 100.0% | 100.0% | 1 ms |
 | missing_fields | 3 | 100.0% | 100.0% | 1 ms |
 | pdf_batch | 2 | 100.0% | 100.0% | 3 ms |
 | pdf_digital | 8 | 100.0% | 100.0% | 1 ms |
 | pdf_multipage | 3 | 100.0% | 100.0% | 1 ms |
-| pdf_scanned | 6 | 100.0% | 100.0% | 663 ms |
-| pdf_scanned_poor | 6 | 100.0% | 98.1% | 1134 ms |
-| xls | 2 | 100.0% | 100.0% | 1 ms |
-| xlsx | 4 | 100.0% | 100.0% | 2 ms |
+| pdf_scanned | 6 | 100.0% | 100.0% | 681 ms |
+| pdf_scanned_poor | 6 | 100.0% | 98.1% | 1087 ms |
+| xls | 2 | 100.0% | 100.0% | 2 ms |
+| xlsx | 4 | 100.0% | 100.0% | 3 ms |
 
 ## Documents with errors
 

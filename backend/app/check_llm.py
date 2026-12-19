@@ -34,6 +34,9 @@ def main() -> int:
             print(f"Models this key can use (flash family): {', '.join(flash) or 'none listed'}")
             if s.gemini_model not in names:
                 print(f"!! GEMINI_MODEL={s.gemini_model} is not in that list. Set GEMINI_MODEL in .env to one of them.")
+            for fb in s.gemini_fallback_models:
+                if fb not in names:
+                    print(f"!! Backup model {fb} is not available to this key. Set GEMINI_FALLBACK_MODELS in .env.")
         except Exception as exc:  # noqa: BLE001
             print(f"!! Could not list models: {exc}")
     provider = get_provider()

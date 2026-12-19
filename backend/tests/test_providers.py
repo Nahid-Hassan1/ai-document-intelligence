@@ -24,7 +24,7 @@ class _FakeGeminiModels:
 
 
 def _gemini(behaviour):
-    p = GeminiProvider(LLMSettings(gemini_api_key="k", gemini_model="gemini-test"))
+    p = GeminiProvider(LLMSettings(gemini_api_key="k", gemini_model="gemini-test", gemini_fallback_models=[]))
     p._client = SimpleNamespace(models=_FakeGeminiModels(behaviour))
     return p
 
@@ -94,6 +94,34 @@ def test_gemini_thinking_config_per_model_family(model, level, expected):
     else:
         for k, v in expected.items():
             assert str(getattr(cfg, k)).endswith(str(v))
+
+
+def test_gemini_falls_back_to_backup_model_when_overloaded():
+    from google.genai import errors
+
+    class Models:
+        def __init__(self):
+            self.models = []
+
+        def generate_content(self, **kwargs):
+            self.models.append(kwargs["model"])
+            if kwargs["model"] == "main":
+                raise errors.APIError(503, {"error": {"message": "high demand", "status": "UNAVAILABLE"}})
+            return SimpleNamespace(text='{"invoices": []}')
+
+    p = GeminiProvider(LLMSettings(gemini_api_key="k", gemini_model="main", gemini_fallback_models=["backup"]))
+    p._client = SimpleNamespace(models=Models())
+    assert p.generate_json("S", "U", SCHEMA) == '{"invoices": []}'
+    assert p._client.models.models == ["main", "backup"] and p.last_model_used == "backup"
+
+
+def test_gemini_bad_request_does_not_fall_back():
+    from google.genai import errors
+    p = GeminiProvider(LLMSettings(gemini_api_key="k", gemini_model="main", gemini_fallback_models=["backup"]))
+    p._client = SimpleNamespace(models=_FakeGeminiModels(errors.APIError(400, {"error": {"message": "bad", "status": "X"}})))
+    with pytest.raises(LLMError) as exc:
+        p.generate_json("S", "U", SCHEMA)
+    assert not exc.value.retryable
 
 
 # ---- Claude ---------------------------------------------------------------------------

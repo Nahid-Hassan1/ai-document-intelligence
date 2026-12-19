@@ -159,12 +159,57 @@ def normalise_date(value: str | None) -> tuple[str | None, bool]:
         return None, False
 
 
+_NUMERIC_DATE = re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{4})(?!\d)")
+
+
+def date_order(doc_text: str) -> str | None:
+    """'dmy' or 'mdy' if some numeric date in the document can only be read one way, else None."""
+    orders = set()
+    for a, b, _ in _NUMERIC_DATE.findall(doc_text):
+        a, b = int(a), int(b)
+        if a > 12 >= b:
+            orders.add("dmy")
+        elif b > 12 >= a:
+            orders.add("mdy")
+    return orders.pop() if len(orders) == 1 else None
+
+
+def resolve_ambiguous_date(inv: InvoiceExtraction, doc_text: str, notes: list[str], default_order: str = "auto") -> None:
+    """Dates like 03/09/2026 read as 3 September or March 9, and the model has to guess.
+    1. If another date in the document proves the order, use it.
+    2. Else use the deployment's configured order (DATE_ORDER=dmy|mdy).
+    3. Else (auto) keep the guess, lower the confidence and say why, so the invoice goes to
+       human review instead of passing silently."""
+    d = date.fromisoformat(inv.invoice_date.value)
+    if d.day == d.month or d.day > 12 or d.month > 12:
+        return
+    hits = [(int(a), int(b)) for a, b, y in _NUMERIC_DATE.findall(doc_text)
+            if int(y) == d.year and {int(a), int(b)} == {d.day, d.month}]
+    if not hits:
+        return  # written with a month name or in ISO form: not ambiguous
+    a, b = hits[0]
+    proven = date_order(doc_text)
+    order = proven or (default_order if default_order in ("dmy", "mdy") else None)
+    if order:
+        day, month = (a, b) if order == "dmy" else (b, a)
+        fixed = date(d.year, month, day).isoformat()
+        if fixed != inv.invoice_date.value:
+            source = "other dates in the document" if proven else f"the configured date order ({order})"
+            notes.append(f"invoice_date: day/month order taken from {source} ({fixed})")
+            inv.invoice_date.value = fixed
+        return
+    f = inv.invoice_date
+    f.confidence = round(min(f.confidence, 0.5), 2)
+    notes.append(f"invoice_date: '{a:02d}/{b:02d}/{d.year}' could be day/month or month/day; "
+                 f"read as {d.isoformat()}. Check the original.")
+
+
 def currency_grounded(code: str, doc_lower: str) -> bool:
     hints = CURRENCY_HINTS.get(code.upper(), (code.lower(),))
     return any(h in doc_lower for h in hints)
 
 
-def ground_invoice(inv: InvoiceExtraction, doc_text: str, vision: bool = False) -> InvoiceExtraction:
+def ground_invoice(inv: InvoiceExtraction, doc_text: str, vision: bool = False, date_order: str = "auto") -> InvoiceExtraction:
     """`vision=True` when page images were sent with the OCR text: numbers may then differ from the
     OCR text by one character (the model read the image), and are kept with lowered confidence."""
     doc_lower = doc_text.lower()
@@ -195,6 +240,8 @@ def ground_invoice(inv: InvoiceExtraction, doc_text: str, vision: bool = False) 
             ev = inv.invoice_date.evidence
             if not (date_grounded(iso, doc_compact) or (ev and text_grounded(ev, doc_norm) and normalise_date(ev)[0] == iso)):
                 discard("invoice_date", "this date does not appear in the document")
+            else:
+                resolve_ambiguous_date(inv, doc_text, notes, date_order)
 
     if inv.currency.value:
         code = inv.currency.value.strip().upper()

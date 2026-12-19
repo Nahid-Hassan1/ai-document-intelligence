@@ -5,17 +5,21 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import time
 from abc import ABC, abstractmethod
 from collections.abc import Callable
 
 from ...config import LLMSettings, llm_settings
 
+log = logging.getLogger(__name__)
+
 
 class LLMError(Exception):
-    def __init__(self, message: str, retryable: bool = False):
+    def __init__(self, message: str, retryable: bool = False, overloaded: bool = False):
         super().__init__(message)
         self.retryable = retryable
+        self.overloaded = overloaded  # the service is busy: another model may still answer
 
 
 class LLMProvider(ABC):
@@ -37,6 +41,9 @@ class GeminiProvider(LLMProvider):
         from google import genai
 
         self.model = s.gemini_model
+        # Backup models tried at once when the main one is overloaded (429/500/503/504).
+        self.fallback_models = [m for m in s.gemini_fallback_models if m and m != s.gemini_model]
+        self.last_model_used = self.model
         self.thinking_level = s.gemini_thinking_level
         self.max_output_tokens = s.max_output_tokens
         self.use_schema = s.gemini_use_schema
@@ -46,11 +53,11 @@ class GeminiProvider(LLMProvider):
     # Gemini 2.x models take a token budget instead of a level.
     _BUDGETS = {"minimal": 0, "low": 512, "medium": 2048, "high": -1}
 
-    def _thinking_config(self, types):
+    def _thinking_config(self, types, model: str):
         level = self.thinking_level.lower()
         if not level:
             return None
-        if self.model.startswith("gemini-2"):
+        if model.startswith("gemini-2"):
             return types.ThinkingConfig(thinking_budget=self._BUDGETS.get(level, -1))
         return types.ThinkingConfig(thinking_level=level.upper())
 
@@ -61,10 +68,25 @@ class GeminiProvider(LLMProvider):
         contents.append(user)
         if not self.use_schema:
             system = f"{system}\n\nReturn JSON that matches this JSON schema exactly:\n{json.dumps(schema)}"
+        last_exc: LLMError | None = None
+        for model in [self.model, *self.fallback_models]:
+            try:
+                text = self._generate(model, contents, system, schema, types, errors)
+                if model != self.model:
+                    log.warning("Gemini model %s overloaded; answered by fallback %s", self.model, model)
+                self.last_model_used = model
+                return text
+            except LLMError as exc:
+                last_exc = exc
+                if not exc.overloaded:
+                    raise
+        raise last_exc  # every model overloaded: the extractor retries with backoff
+
+    def _generate(self, model, contents, system, schema, types, errors) -> str:
         started = time.monotonic()
         try:
             resp = self._client.models.generate_content(
-                model=self.model,
+                model=model,
                 contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=system,
@@ -72,11 +94,12 @@ class GeminiProvider(LLMProvider):
                     response_json_schema=schema if self.use_schema else None,
                     temperature=0,
                     max_output_tokens=self.max_output_tokens,
-                    thinking_config=self._thinking_config(types),
+                    thinking_config=self._thinking_config(types, model),
                 ),
             )
         except errors.APIError as exc:
-            raise LLMError(f"Gemini error {exc.code}: {exc.message}", retryable=exc.code in (429, 500, 502, 503, 504)) from exc
+            busy = exc.code in (429, 500, 502, 503, 504)
+            raise LLMError(f"Gemini error {exc.code}: {exc.message}", retryable=busy, overloaded=busy) from exc
         except Exception as exc:  # network/timeouts
             raise LLMError(f"Gemini request failed: {exc}", retryable=True) from exc
         usage = getattr(resp, "usage_metadata", None)

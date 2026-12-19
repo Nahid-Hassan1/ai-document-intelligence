@@ -100,6 +100,10 @@ The main ones:
 |---|---|---|
 | `LLM_PROVIDER` | `gemini` | `gemini`, `anthropic`, `ollama` or `mock` |
 | `GEMINI_API_KEY` / `GEMINI_MODEL` | (none) / `gemini-3.5-flash-lite` | Gemini key and model (`check_llm` lists the models your key can use) |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.1-flash-lite` | Backup model(s) used at once when the main model is overloaded |
+| `GEMINI_THINKING_LEVEL` | `low` | How much the model reasons before answering (extraction needs little) |
+| `LLM_MAX_RETRIES` / `LLM_MAX_OUTPUT_TOKENS` | `5` / `8192` | Retries with 2–30 s backoff; answer length cap |
+| `DATE_ORDER` | `dmy` | How to read 03/09/2026 when the document gives no hint: `dmy`, `mdy`, or `auto` (send to review) |
 | `EMBEDDING_PROVIDER` | `gemini` | `gemini`, or `hash` (offline, basic) |
 | `API_KEY` | (none) | Required `X-API-Key` for the REST API; also used by the web proxy |
 | `LLM_VISION` | `true` | Send scanned-page images with the OCR text |

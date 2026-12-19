@@ -126,7 +126,7 @@ class InvoiceExtractor:
         full_text = "\n".join(p.text for p in doc.pages)
         # With page images, a value may legitimately differ from garbled OCR text by a character;
         # grounding then accepts a near-identical number (and lowers confidence), never an unrelated one.
-        invoices = [ground_invoice(inv, full_text, vision=images_sent > 0) for inv in invoices]
+        invoices = [ground_invoice(inv, full_text, vision=images_sent > 0, date_order=self.settings.date_order) for inv in invoices]
         warnings = [] if invoices else ["No invoice was found in this document."]
         return ExtractionResult(
             invoices=invoices, provider=self.provider.name, model=self.provider.model,

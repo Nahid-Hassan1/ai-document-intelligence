@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-18T18:09:39+00:00",
+    "generated_at": "2026-12-19T09:26:45+00:00",
     "provider": "mock",
     "model": "oracle",
     "dataset": {
@@ -31,18 +31,18 @@
     "review_recall_on_planted_issues": 1.0,
     "false_review_rate_on_clean": 0.08888888888888889,
     "time_ms": {
-      "mean": 375.03921568627453,
+      "mean": 359.078431372549,
       "p50": 3.0,
-      "p95": 1145.5,
-      "max": 1958
+      "p95": 1090.0,
+      "max": 1638
     },
     "stage_mean_ms": {
-      "processing": 374.27450980392155,
-      "extraction": 0.09803921568627451,
+      "processing": 358.2549019607843,
+      "extraction": 0.13725490196078433,
       "validation": 0
     },
-    "throughput_docs_per_min": 171.8590992738995,
-    "total_runtime_s": 19.201776419999987,
+    "throughput_docs_per_min": 179.40006550428066,
+    "total_runtime_s": 18.394642113000003,
     "llm_calls": 51,
     "images_sent": 25,
     "by_category": {
@@ -50,7 +50,7 @@
         "documents": 4,
         "success": 1.0,
         "field_accuracy": null,
-        "mean_ms": 9.5
+        "mean_ms": 10.5
       },
       "csv": {
         "documents": 3,
@@ -62,19 +62,19 @@
         "documents": 6,
         "success": 1.0,
         "field_accuracy": 0.9259259259259259,
-        "mean_ms": 955
+        "mean_ms": 868.1666666666666
       },
       "image_png": {
         "documents": 3,
         "success": 1.0,
         "field_accuracy": 1.0,
-        "mean_ms": 364
+        "mean_ms": 336.6666666666667
       },
       "image_tiff": {
         "documents": 2,
         "success": 1.0,
         "field_accuracy": 1.0,
-        "mean_ms": 740
+        "mean_ms": 724
       },
       "math_error": {
         "documents": 3,
@@ -98,7 +98,7 @@
         "documents": 8,
         "success": 1.0,
         "field_accuracy": 1.0,
-        "mean_ms": 1.375
+        "mean_ms": 1.25
       },
       "pdf_multipage": {
         "documents": 3,
@@ -110,25 +110,25 @@
         "documents": 6,
         "success": 1.0,
         "field_accuracy": 1.0,
-        "mean_ms": 663.3333333333334
+        "mean_ms": 680.8333333333334
       },
       "pdf_scanned_poor": {
         "documents": 6,
         "success": 1.0,
         "field_accuracy": 0.9814814814814815,
-        "mean_ms": 1134.3333333333333
+        "mean_ms": 1086.6666666666667
       },
       "xls": {
         "documents": 2,
         "success": 1.0,
         "field_accuracy": 1.0,
-        "mean_ms": 1
+        "mean_ms": 2
       },
       "xlsx": {
         "documents": 4,
         "success": 1.0,
         "field_accuracy": 1.0,
-        "mean_ms": 2.5
+        "mean_ms": 2.75
       }
     },
     "errors": [
@@ -209,12 +209,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 4,
+      "wall_ms": 3,
       "timings_ms": {
         "processing": 2,
         "extraction": 1,
         "validation": 0,
-        "total": 4
+        "total": 3
       },
       "used_ocr": false,
       "images_sent": 0,
@@ -874,12 +874,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 769,
+      "wall_ms": 790,
       "timings_ms": {
-        "processing": 768,
-        "extraction": 0,
+        "processing": 789,
+        "extraction": 1,
         "validation": 0,
-        "total": 769
+        "total": 790
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -919,12 +919,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 640,
+      "wall_ms": 660,
       "timings_ms": {
-        "processing": 639,
+        "processing": 659,
         "extraction": 0,
         "validation": 0,
-        "total": 639
+        "total": 660
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -964,12 +964,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 625,
+      "wall_ms": 647,
       "timings_ms": {
-        "processing": 624,
+        "processing": 647,
         "extraction": 0,
         "validation": 0,
-        "total": 625
+        "total": 647
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1009,12 +1009,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 633,
+      "wall_ms": 667,
       "timings_ms": {
-        "processing": 632,
+        "processing": 666,
         "extraction": 0,
         "validation": 0,
-        "total": 633
+        "total": 667
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1054,12 +1054,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 618,
+      "wall_ms": 640,
       "timings_ms": {
-        "processing": 618,
+        "processing": 639,
         "extraction": 0,
         "validation": 0,
-        "total": 618
+        "total": 640
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1099,12 +1099,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 695,
+      "wall_ms": 681,
       "timings_ms": {
-        "processing": 693,
+        "processing": 680,
         "extraction": 0,
         "validation": 0,
-        "total": 695
+        "total": 681
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1144,12 +1144,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1121,
+      "wall_ms": 1082,
       "timings_ms": {
-        "processing": 1120,
+        "processing": 1081,
         "extraction": 0,
         "validation": 0,
-        "total": 1121
+        "total": 1082
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1189,12 +1189,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1142,
+      "wall_ms": 1086,
       "timings_ms": {
-        "processing": 1141,
+        "processing": 1086,
         "extraction": 0,
         "validation": 0,
-        "total": 1142
+        "total": 1086
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1234,12 +1234,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1116,
+      "wall_ms": 1072,
       "timings_ms": {
-        "processing": 1115,
+        "processing": 1071,
         "extraction": 0,
         "validation": 0,
-        "total": 1116
+        "total": 1072
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1279,12 +1279,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1161,
+      "wall_ms": 1081,
       "timings_ms": {
-        "processing": 1160,
+        "processing": 1080,
         "extraction": 0,
         "validation": 0,
-        "total": 1161
+        "total": 1081
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1324,12 +1324,12 @@
           "exact": false
         }
       ],
-      "wall_ms": 1149,
+      "wall_ms": 1105,
       "timings_ms": {
-        "processing": 1148,
+        "processing": 1104,
         "extraction": 0,
         "validation": 0,
-        "total": 1149
+        "total": 1105
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1369,12 +1369,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1117,
+      "wall_ms": 1094,
       "timings_ms": {
-        "processing": 1117,
+        "processing": 1093,
         "extraction": 0,
         "validation": 0,
-        "total": 1117
+        "total": 1094
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1416,12 +1416,12 @@
           "exact": false
         }
       ],
-      "wall_ms": 722,
+      "wall_ms": 703,
       "timings_ms": {
-        "processing": 721,
+        "processing": 702,
         "extraction": 0,
         "validation": 0,
-        "total": 722
+        "total": 703
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1463,12 +1463,12 @@
           "exact": false
         }
       ],
-      "wall_ms": 710,
+      "wall_ms": 699,
       "timings_ms": {
-        "processing": 709,
+        "processing": 698,
         "extraction": 0,
         "validation": 0,
-        "total": 710
+        "total": 699
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1508,12 +1508,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1958,
+      "wall_ms": 1638,
       "timings_ms": {
-        "processing": 1958,
+        "processing": 1637,
         "extraction": 0,
         "validation": 0,
-        "total": 1958
+        "total": 1638
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1553,12 +1553,12 @@
           "exact": false
         }
       ],
-      "wall_ms": 823,
+      "wall_ms": 704,
       "timings_ms": {
-        "processing": 822,
+        "processing": 703,
         "extraction": 0,
         "validation": 0,
-        "total": 823
+        "total": 704
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1598,12 +1598,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 768,
+      "wall_ms": 742,
       "timings_ms": {
-        "processing": 767,
+        "processing": 741,
         "extraction": 0,
         "validation": 0,
-        "total": 768
+        "total": 742
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1643,12 +1643,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 749,
+      "wall_ms": 723,
       "timings_ms": {
-        "processing": 748,
-        "extraction": 0,
+        "processing": 722,
+        "extraction": 1,
         "validation": 0,
-        "total": 749
+        "total": 723
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1688,12 +1688,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 369,
+      "wall_ms": 364,
       "timings_ms": {
-        "processing": 368,
+        "processing": 363,
         "extraction": 0,
         "validation": 0,
-        "total": 369
+        "total": 364
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1733,12 +1733,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 400,
+      "wall_ms": 329,
       "timings_ms": {
-        "processing": 399,
+        "processing": 328,
         "extraction": 0,
         "validation": 0,
-        "total": 399
+        "total": 329
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1778,12 +1778,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 323,
+      "wall_ms": 317,
       "timings_ms": {
-        "processing": 322,
+        "processing": 316,
         "extraction": 0,
         "validation": 0,
-        "total": 323
+        "total": 316
       },
       "used_ocr": true,
       "images_sent": 1,
@@ -1843,12 +1843,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 746,
+      "wall_ms": 739,
       "timings_ms": {
-        "processing": 745,
+        "processing": 737,
         "extraction": 1,
         "validation": 0,
-        "total": 746
+        "total": 739
       },
       "used_ocr": true,
       "images_sent": 2,
@@ -1908,12 +1908,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 734,
+      "wall_ms": 709,
       "timings_ms": {
-        "processing": 732,
+        "processing": 707,
         "extraction": 1,
         "validation": 0,
-        "total": 734
+        "total": 709
       },
       "used_ocr": true,
       "images_sent": 2,
@@ -1953,12 +1953,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 4,
+      "wall_ms": 5,
       "timings_ms": {
         "processing": 4,
         "extraction": 0,
         "validation": 0,
-        "total": 4
+        "total": 5
       },
       "used_ocr": false,
       "images_sent": 0,
@@ -2000,7 +2000,7 @@
       ],
       "wall_ms": 2,
       "timings_ms": {
-        "processing": 1,
+        "processing": 2,
         "extraction": 0,
         "validation": 0,
         "total": 2
@@ -2133,12 +2133,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1,
+      "wall_ms": 2,
       "timings_ms": {
         "processing": 1,
         "extraction": 0,
         "validation": 0,
-        "total": 1
+        "total": 2
       },
       "used_ocr": false,
       "images_sent": 0,
@@ -2178,12 +2178,12 @@
           "exact": true
         }
       ],
-      "wall_ms": 1,
+      "wall_ms": 2,
       "timings_ms": {
         "processing": 1,
         "extraction": 0,
         "validation": 0,
-        "total": 1
+        "total": 2
       },
       "used_ocr": false,
       "images_sent": 0,
@@ -2405,7 +2405,7 @@
       ],
       "wall_ms": 1,
       "timings_ms": {
-        "processing": 1,
+        "processing": 0,
         "extraction": 0,
         "validation": 0,
         "total": 1
@@ -2607,9 +2607,9 @@
       "invoices_found": 0,
       "flagged_review": false,
       "comparisons": [],
-      "wall_ms": 38,
+      "wall_ms": 42,
       "timings_ms": {
-        "processing": 38
+        "processing": 42
       },
       "used_ocr": false,
       "images_sent": 0,

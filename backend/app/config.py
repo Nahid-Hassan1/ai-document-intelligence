@@ -38,6 +38,9 @@ class LLMSettings:
     provider: str = field(default_factory=lambda: os.environ.get("LLM_PROVIDER", "gemini").lower())
     gemini_api_key: str | None = field(default_factory=lambda: os.environ.get("GEMINI_API_KEY"))
     gemini_model: str = field(default_factory=lambda: os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+    # Comma-separated backups used immediately when GEMINI_MODEL is overloaded (empty = none).
+    gemini_fallback_models: list[str] = field(default_factory=lambda: [
+        m.strip() for m in os.environ.get("GEMINI_FALLBACK_MODELS", "gemini-3.1-flash-lite").split(",") if m.strip()])
     anthropic_api_key: str | None = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY"))
     anthropic_model: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"))
     ollama_url: str = field(default_factory=lambda: os.environ.get("OLLAMA_URL", "http://localhost:11434"))
@@ -54,6 +57,10 @@ class LLMSettings:
     # Gemini only guarantees valid JSON (our own validation still checks the shape).
     gemini_use_schema: bool = field(default_factory=lambda: os.environ.get("GEMINI_USE_SCHEMA", "true").lower() in ("1", "true", "yes"))
     max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 5))
+    # How to read numeric dates like 03/09/2026 when the document itself does not prove the order:
+    # dmy (3 Sep; most of the world), mdy (9 Mar; US), or auto (keep the model's guess and send the
+    # invoice to review). A date order proven by another date in the same document always wins.
+    date_order: str = field(default_factory=lambda: os.environ.get("DATE_ORDER", "dmy").strip().lower())
     # Text longer than this is split into chunks before extraction (keeps 1000-page PDFs workable).
     max_chars_per_call: int = field(default_factory=lambda: _env_int("LLM_MAX_CHARS", 60000))
     # Send page images of scanned pages along with the OCR text, so the model can read what OCR garbled.
