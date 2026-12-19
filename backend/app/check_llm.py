@@ -26,7 +26,8 @@ def main() -> int:
         try:
             from google import genai
 
-            names = [m.name.removeprefix("models/") for m in genai.Client(api_key=s.gemini_api_key).models.list()
+            client = genai.Client(api_key=s.gemini_api_key)  # keep a reference: the model list is fetched lazily
+            names = [m.name.removeprefix("models/") for m in client.models.list()
                      if "generateContent" in (m.supported_actions or [])]
             flash = [n for n in names if "flash" in n][:12]
             print(f"Models this key can use (flash family): {', '.join(flash) or 'none listed'}")
