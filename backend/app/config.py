@@ -43,6 +43,10 @@ class LLMSettings:
     ollama_url: str = field(default_factory=lambda: os.environ.get("OLLAMA_URL", "http://localhost:11434"))
     ollama_model: str = field(default_factory=lambda: os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"))
     timeout_s: float = field(default_factory=lambda: _env_float("LLM_TIMEOUT_S", 60.0))
+    # Gemini 3 models "think" at a high level by default, which makes a simple extraction take a
+    # minute or more. Field extraction needs little reasoning, so default to "low". Leave empty to
+    # use the model's own default (needed for older models without thinking levels).
+    gemini_thinking_level: str = field(default_factory=lambda: os.getenv("GEMINI_THINKING_LEVEL", "low").strip())
     max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 3))
     # Text longer than this is split into chunks before extraction (keeps 1000-page PDFs workable).
     max_chars_per_call: int = field(default_factory=lambda: _env_int("LLM_MAX_CHARS", 60000))

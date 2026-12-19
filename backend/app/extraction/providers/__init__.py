@@ -36,6 +36,7 @@ class GeminiProvider(LLMProvider):
         from google import genai
 
         self.model = s.gemini_model
+        self.thinking_level = s.gemini_thinking_level
         self._client = genai.Client(api_key=s.gemini_api_key, http_options={"timeout": int(s.timeout_s * 1000)})
 
     def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
@@ -52,6 +53,8 @@ class GeminiProvider(LLMProvider):
                     response_mime_type="application/json",
                     response_json_schema=schema,
                     temperature=0,
+                    thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level.upper())
+                    if self.thinking_level else None,
                 ),
             )
         except errors.APIError as exc:
