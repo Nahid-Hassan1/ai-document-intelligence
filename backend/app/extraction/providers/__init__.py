@@ -43,6 +43,17 @@ class GeminiProvider(LLMProvider):
         self.last_call: dict = {}  # timing/token diagnostics of the latest request (shown by check_llm)
         self._client = genai.Client(api_key=s.gemini_api_key, http_options={"timeout": int(s.timeout_s * 1000)})
 
+    # Gemini 2.x models take a token budget instead of a level.
+    _BUDGETS = {"minimal": 0, "low": 512, "medium": 2048, "high": -1}
+
+    def _thinking_config(self, types):
+        level = self.thinking_level.lower()
+        if not level:
+            return None
+        if self.model.startswith("gemini-2"):
+            return types.ThinkingConfig(thinking_budget=self._BUDGETS.get(level, -1))
+        return types.ThinkingConfig(thinking_level=level.upper())
+
     def generate_json(self, system: str, user: str, schema: dict, images: list[bytes] | None = None) -> str:
         from google.genai import errors, types
 
@@ -61,8 +72,7 @@ class GeminiProvider(LLMProvider):
                     response_json_schema=schema if self.use_schema else None,
                     temperature=0,
                     max_output_tokens=self.max_output_tokens,
-                    thinking_config=types.ThinkingConfig(thinking_level=self.thinking_level.upper())
-                    if self.thinking_level else None,
+                    thinking_config=self._thinking_config(types),
                 ),
             )
         except errors.APIError as exc:

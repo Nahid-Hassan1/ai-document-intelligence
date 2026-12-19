@@ -78,6 +78,24 @@ def test_gemini_schema_in_prompt_mode():
     assert cfg.response_mime_type == "application/json"
 
 
+@pytest.mark.parametrize("model,level,expected", [
+    ("gemini-3.8-flash", "low", {"thinking_level": "LOW"}),
+    ("gemini-2.5-flash", "low", {"thinking_budget": 512}),
+    ("gemini-2.5-flash", "minimal", {"thinking_budget": 0}),
+    ("gemini-3.8-flash", "", None),
+])
+def test_gemini_thinking_config_per_model_family(model, level, expected):
+    p = GeminiProvider(LLMSettings(gemini_api_key="k", gemini_model=model, gemini_thinking_level=level))
+    p._client = SimpleNamespace(models=_FakeGeminiModels('{"invoices": []}'))
+    p.generate_json("S", "U", SCHEMA)
+    cfg = p._client.models.kwargs["config"].thinking_config
+    if expected is None:
+        assert cfg is None
+    else:
+        for k, v in expected.items():
+            assert str(getattr(cfg, k)).endswith(str(v))
+
+
 # ---- Claude ---------------------------------------------------------------------------
 class _FakeMessages:
     def __init__(self, content):
