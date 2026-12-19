@@ -53,7 +53,7 @@ class LLMSettings:
     # true: Gemini enforces the JSON schema server-side. false: the schema goes in the prompt and
     # Gemini only guarantees valid JSON (our own validation still checks the shape).
     gemini_use_schema: bool = field(default_factory=lambda: os.environ.get("GEMINI_USE_SCHEMA", "true").lower() in ("1", "true", "yes"))
-    max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 3))
+    max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 5))
     # Text longer than this is split into chunks before extraction (keeps 1000-page PDFs workable).
     max_chars_per_call: int = field(default_factory=lambda: _env_int("LLM_MAX_CHARS", 60000))
     # Send page images of scanned pages along with the OCR text, so the model can read what OCR garbled.

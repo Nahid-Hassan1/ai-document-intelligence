@@ -94,7 +94,7 @@ class InvoiceExtractor:
                 last_error = exc
                 if not exc.retryable or attempt == self.settings.max_retries:
                     raise
-                delay = min(30.0, 2 ** attempt) + random.uniform(0, 0.5)
+                delay = min(30.0, 2.0 * 2 ** attempt) + random.uniform(0, 1.0)  # 2, 4, 8, 16, 30 s
                 log.warning("LLM transient error (%s); retry %s in %.1fs", exc, attempt + 1, delay)
                 self._sleep(delay)
                 continue
