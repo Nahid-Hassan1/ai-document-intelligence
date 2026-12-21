@@ -93,6 +93,10 @@ directed and reviewed by the candidate. This file records how AI was used, as th
     decide relevance for a single word. Smart search now adds a meaning-only match only above
     `SEMANTIC_MIN_SIMILARITY` (0.65), and falls back to meaning-based results when no invoice
     contains the words.
+    A search for "furniture" then ranked a medical-supplies invoice above two office-chair
+    invoices: the embedded text was mostly invoice numbers, dates and amounts, which made every
+    invoice look alike. The embedding now uses only purchased items, supplier and customer
+    (numbers stay with keyword search), and `python -m app.reindex` rebuilds the index.
 
 ## Tools used
 

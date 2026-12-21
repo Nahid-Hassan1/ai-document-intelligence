@@ -81,11 +81,15 @@ def get_embedder() -> Embedder:
 
 
 def invoice_search_text(inv) -> str:
-    """The text that represents an invoice in semantic search."""
-    parts = [
-        f"Invoice {inv.invoice_number or ''} dated {inv.invoice_date or ''}",
-        f"from supplier {inv.supplier_name or ''} to customer {inv.customer_name or ''}",
-        f"total {inv.total or ''} {inv.currency or ''}",
-        "items: " + "; ".join(li.description or "" for li in inv.line_items),
-    ]
-    return ". ".join(parts)
+    """The text that represents an invoice in semantic search.
+
+    Only words that carry meaning: what was bought, from whom, for whom. Invoice numbers, dates
+    and amounts are left to keyword search and filters. Measured on real Gemini embeddings: with
+    them included, a search for "furniture" ranked a medical-supplies invoice above two invoices
+    for office chairs, because the numbers made every invoice look alike.
+    """
+    items = "; ".join(li.description for li in inv.line_items if li.description)
+    parts = [f"Purchased items: {items}" if items else "",
+             f"Supplier: {inv.supplier_name}" if inv.supplier_name else "",
+             f"Customer: {inv.customer_name}" if inv.customer_name else ""]
+    return ". ".join(p for p in parts if p) or "Invoice"
