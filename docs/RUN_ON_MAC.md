@@ -59,7 +59,7 @@ docker compose run --rm -v ./backend/evaluation:/app/evaluation api python -m ev
 ```
 This takes about 10–20 minutes (it pauses between requests to stay inside the free limits).
 The results land in `backend/evaluation/results/gemini/`. Tell me when it's done and I will put the
-numbers into the report and the video script.
+numbers into the evaluation report.
 
 ## Stopping and starting later
 - Stop: `docker compose down` (your data is kept)

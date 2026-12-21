@@ -18,7 +18,7 @@ directed and reviewed by the candidate. This file records how AI was used, as th
 | Deployment | Wrote Dockerfiles, Compose setup and a step-by-step run guide | Deployed the full stack on their own Mac with Docker Desktop; kept the API key only in a local `.env`, never in chat or the repository |
 | Real-model setup | Added diagnostics to the setup check | Ran the setup check against the live Gemini API and reported each result, which exposed the slow "thinking" default, overloaded models and a retired model (see log, item 12); chose `gemini-3.5-flash-lite` from the measured speed |
 | Tests and evaluation | Wrote the synthetic invoice generator, test suite, labeled dataset and evaluation runner | Ran the real-model evaluation three times with their own key; the first two runs drove the date-ambiguity and backup-model fixes before the final 98.4% / 100% / 0-hallucination run |
-| Documentation and demo | Drafted README, architecture, schema, prompts, this disclosure and a video script | Reviewed and edited; recorded the walkthrough video |
+| Documentation and demo | Drafted README, architecture, schema, prompts, this disclosure | Reviewed and edited; recorded the walkthrough video |
 
 **Working method.** The candidate worked as product owner and tester: set requirements, questioned
 results that looked wrong, and accepted a change only after seeing it work in the running system.
