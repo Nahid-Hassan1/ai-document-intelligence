@@ -4,11 +4,11 @@ rootdir: /home/user/doc-intel/backend
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.16.0, cov-7.1.0
-collected 116 items
+collected 117 items
 
-tests/test_api.py ...........                                            [  9%]
+tests/test_api.py ............                                           [ 10%]
 tests/test_extraction.py ..............................                  [ 35%]
-tests/test_pipeline.py ..........                                        [ 43%]
+tests/test_pipeline.py ..........                                        [ 44%]
 tests/test_processing.py ..........................                      [ 66%]
 tests/test_providers.py ...................                              [ 82%]
 tests/test_validation.py ..............                                  [ 94%]
@@ -24,7 +24,7 @@ app/__init__.py                            0      0   100%
 app/api/__init__.py                        0      0   100%
 app/api/schemas.py                       137      0   100%
 app/check_llm.py                          56     56     0%
-app/config.py                             66      4    94%
+app/config.py                             67      4    94%
 app/db/__init__.py                        21      0   100%
 app/db/models.py                         124      0   100%
 app/extraction/__init__.py                 0      0   100%
@@ -42,13 +42,14 @@ app/processing/ocr.py                     88     11    88%
 app/processing/pdf.py                     87     19    78%
 app/processing/spreadsheet.py             77      9    88%
 app/processing/types.py                   61      0   100%
+app/reindex.py                            20     20     0%
 app/samples.py                           233     46    80%
-app/search/__init__.py                    76      7    91%
-app/search/embeddings.py                  46      9    80%
+app/search/__init__.py                    86      7    92%
+app/search/embeddings.py                  47      9    81%
 app/services.py                          245     27    89%
 app/validation/__init__.py               117     11    91%
 app/verification/__init__.py             123      6    95%
 app/worker.py                             13     13     0%
 ----------------------------------------------------------
-TOTAL                                   2426    286    88%
-============================= 116 passed in 17.02s =============================
+TOTAL                                   2458    306    88%
+============================= 117 passed in 23.91s =============================

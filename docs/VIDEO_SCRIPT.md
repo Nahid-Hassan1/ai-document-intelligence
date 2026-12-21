@@ -92,7 +92,7 @@ Speak slowly. The words in quotes are a guide: say them in your own way.
 
 ### 9. Tests and evaluation (60 s)
 **Show:** `docs/TEST_RESULTS.md`.
-> "There are 116 automated tests covering processing, OCR, spreadsheets, AI extraction, validation,
+> "There are 117 automated tests covering processing, OCR, spreadsheets, AI extraction, validation,
 > the API and failure scenarios, all passing, with 88 percent code coverage."
 
 **Show:** `docs/EVALUATION.md` and the Gemini report.
