@@ -181,6 +181,16 @@ def test_semantic_and_hybrid_search(client):
         assert t.invoice_number in [h["invoice"]["invoice_number"] for h in hits[:5]], mode
 
 
+def test_hybrid_search_does_not_pad_keyword_hits_with_weak_meaning_matches(client):
+    a, b = _truth(111), _truth(112)
+    _upload(client, ("ha.pdf", samples.invoice_pdf(a), "application/pdf"), ("hb.pdf", samples.invoice_pdf(b), "application/pdf"))
+    q = a.invoice_number
+    hybrid = client.get("/api/v1/search", headers=H, params={"q": q, "mode": "hybrid"}).json()
+    assert [h["invoice"]["invoice_number"] for h in hybrid] == [q]
+    semantic = client.get("/api/v1/search", headers=H, params={"q": q, "mode": "semantic"}).json()
+    assert len(semantic) >= 2  # semantic mode itself ranks every invoice by closeness
+
+
 def test_pdf_vs_pdf_and_pdf_vs_excel_endpoints(client):
     a, b = _truth(109), _truth(110)
     docs = _upload(client, ("a1.pdf", samples.invoice_pdf(a), "application/pdf"), ("b1.pdf", samples.invoice_pdf(b), "application/pdf"))

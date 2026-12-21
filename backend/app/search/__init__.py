@@ -13,6 +13,7 @@ from sqlalchemy import Select, and_, exists, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from ..db.models import Document, DocumentPage, Invoice
+from ..config import app_settings
 from .embeddings import get_embedder
 
 
@@ -83,10 +84,24 @@ def semantic_search(session: Session, q: str, f: SearchFilters, limit: int = 50)
     return [(r[0], round(1 - float(r[1]), 4)) for r in rows]
 
 
-def hybrid_search(session: Session, q: str, f: SearchFilters, limit: int = 50, k: int = 60) -> list[tuple[Invoice, float]]:
+def hybrid_search(session: Session, q: str, f: SearchFilters, limit: int = 50, k: int = 60,
+                  min_similarity: float | None = None) -> list[tuple[Invoice, float]]:
+    """Keyword hits ranked with help from meaning (Reciprocal Rank Fusion). An invoice found only
+    by meaning is added just when it is a strong match (SEMANTIC_MIN_SIMILARITY), so a search for
+    "chair" does not also list every other invoice. If no invoice contains the words at all
+    (e.g. "office furniture" when the invoices say "chair"), the meaning-based results are shown."""
+    if min_similarity is None:
+        min_similarity = app_settings().semantic_min_similarity
+    kw = keyword_search(session, q, f, limit * 2)
+    sem = semantic_search(session, q, f, limit * 2)
+    if not kw:
+        return sem[:limit]
+    kw_ids = {inv.id for inv, _ in kw}
     fused: dict = {}
-    for results in (keyword_search(session, q, f, limit * 2), semantic_search(session, q, f, limit * 2)):
-        for rank, (inv, _s) in enumerate(results, start=1):
+    for results in (kw, sem):
+        for rank, (inv, s) in enumerate(results, start=1):
+            if results is sem and inv.id not in kw_ids and s < min_similarity:
+                continue
             entry = fused.setdefault(inv.id, [inv, 0.0])
             entry[1] += 1.0 / (k + rank)
     ordered = sorted(fused.values(), key=lambda e: e[1], reverse=True)[:limit]

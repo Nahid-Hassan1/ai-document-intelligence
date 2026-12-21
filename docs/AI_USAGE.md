@@ -87,6 +87,12 @@ directed and reviewed by the candidate. This file records how AI was used, as th
       runaway JSON output.
     - `gemini-2.5-flash` is retired for new keys. `gemini-3.5-flash-lite` answered in 1.2 s (tiny)
       and 1.5 s (invoice) and became the default model.
+13. **Search review on the real data.** Smart search for "chair" listed all 7 invoices: 4 with
+    chairs and 3 added by the meaning-based half. Gemini similarities were 0.589-0.593 for chair
+    invoices and 0.569-0.586 for the rest, so whole-invoice similarity ranks correctly but cannot
+    decide relevance for a single word. Smart search now adds a meaning-only match only above
+    `SEMANTIC_MIN_SIMILARITY` (0.65), and falls back to meaning-based results when no invoice
+    contains the words.
 
 ## Tools used
 

@@ -101,6 +101,11 @@ class AppSettings:
     max_files_per_upload: int = field(default_factory=lambda: _env_int("MAX_FILES_PER_UPLOAD", 50))
     job_timeout_s: int = field(default_factory=lambda: _env_int("JOB_TIMEOUT_S", 3600))
     embedding_provider: str = field(default_factory=lambda: os.environ.get("EMBEDDING_PROVIDER", "gemini").lower())
+    # Smart (hybrid) search: an invoice found only by meaning (not by the words) is shown only if its
+    # similarity reaches this. Measured with Gemini embeddings on the demo set: "chair" scored
+    # 0.589-0.593 on invoices with chairs and 0.569-0.586 on the rest, so whole-invoice similarity
+    # alone is a weak signal for single words; it is used to rank, not to add loose matches.
+    semantic_min_similarity: float = field(default_factory=lambda: _env_float("SEMANTIC_MIN_SIMILARITY", 0.65))
     gemini_embedding_model: str = field(default_factory=lambda: os.environ.get("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001"))
 
 

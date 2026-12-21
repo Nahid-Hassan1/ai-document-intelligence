@@ -8,7 +8,7 @@ import { api, money, type SearchHit } from "@/lib/api";
 const MODES = [
   { id: "hybrid", label: "Smart (hybrid)", hint: "Combines keyword and meaning-based search" },
   { id: "keyword", label: "Keyword", hint: "Exact words, numbers and filters" },
-  { id: "semantic", label: "Semantic", hint: "Finds invoices by meaning, e.g. 'office furniture'" },
+  { id: "semantic", label: "Semantic", hint: "Ranks every invoice by closeness of meaning, closest first" },
 ];
 
 export default function SearchPage() {

@@ -104,6 +104,7 @@ The main ones:
 | `GEMINI_THINKING_LEVEL` | `low` | How much the model reasons before answering (extraction needs little) |
 | `LLM_MAX_RETRIES` / `LLM_MAX_OUTPUT_TOKENS` | `5` / `8192` | Retries with 2–30 s backoff; answer length cap |
 | `DATE_ORDER` | `dmy` | How to read 03/09/2026 when the document gives no hint: `dmy`, `mdy`, or `auto` (send to review) |
+| `SEMANTIC_MIN_SIMILARITY` | `0.65` | Smart search adds a meaning-only match only above this similarity |
 | `EMBEDDING_PROVIDER` | `gemini` | `gemini`, or `hash` (offline, basic) |
 | `API_KEY` | (none) | Required `X-API-Key` for the REST API; also used by the web proxy |
 | `LLM_VISION` | `true` | Send scanned-page images with the OCR text |
