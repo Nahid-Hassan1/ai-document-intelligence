@@ -10,13 +10,19 @@ directed and reviewed by the candidate. This file records how AI was used, as th
 
 | Area | What the AI assistant did | What the candidate did |
 |---|---|---|
-| Planning | Broke the brief into a requirement checklist and a 3-day plan | Approved the stack and plan; chose the free Gemini tier as default |
+| Planning | Broke the brief into a requirement checklist and a 3-day plan | Set the scope and the 3-day deadline; required the work to follow the brief exactly and asked for an "asked vs. done" report after every task; approved the stack; chose a free, swappable LLM (Gemini by default, Claude or local Ollama by setting) to keep running costs at zero |
 | Task 1 - processing | Wrote file-type sniffing, PDF text/OCR routing, OCR preprocessing, spreadsheet readers | Reviewed behaviour on each file type |
-| Task 2 - extraction | Wrote the extraction prompt, JSON schema, provider adapters, grounding (anti-hallucination) checks | Reviewed the "never invent values" rules |
+| Task 2 - extraction | Wrote the extraction prompt, JSON schema, provider adapters, grounding (anti-hallucination) checks | Challenged whether leaving OCR-garbled values empty and the ledger handling met the brief; this led to vision-assisted extraction for scanned pages |
 | Task 3 - validation | Wrote business rules and duplicate detection | Reviewed which issues are errors vs warnings |
-| Task 4-6 - API, database, UI | Designed the schema, API, worker, search and the Next.js pages | Reviewed against the brief, checked screens |
-| Tests and evaluation | Wrote the synthetic invoice generator, test suite, labeled dataset and evaluation runner | Ran the real-model evaluation with their own API key, reviewed results |
-| Documentation | Drafted README, architecture, schema, prompts and this disclosure | Reviewed and edited |
+| Task 4-6 - API, database, UI | Designed the schema, API, worker, search and the Next.js pages | Did hands-on acceptance testing of every screen. Found that Smart search padded results with unrelated invoices and that "furniture" ranked a medical invoice above office-chair invoices; both were fixed (see log, item 13) |
+| Deployment | Wrote Dockerfiles, Compose setup and a step-by-step run guide | Deployed the full stack on their own Mac with Docker Desktop; kept the API key only in a local `.env`, never in chat or the repository |
+| Real-model setup | Added diagnostics to the setup check | Ran the setup check against the live Gemini API and reported each result, which exposed the slow "thinking" default, overloaded models and a retired model (see log, item 12); chose `gemini-3.5-flash-lite` from the measured speed |
+| Tests and evaluation | Wrote the synthetic invoice generator, test suite, labeled dataset and evaluation runner | Ran the real-model evaluation three times with their own key; the first two runs drove the date-ambiguity and backup-model fixes before the final 98.4% / 100% / 0-hallucination run |
+| Documentation and demo | Drafted README, architecture, schema, prompts, this disclosure and a video script | Reviewed and edited; recorded the walkthrough video |
+
+**Working method.** The candidate worked as product owner and tester: set requirements, questioned
+results that looked wrong, and accepted a change only after seeing it work in the running system.
+The AI assistant wrote the code and documents.
 
 ## Development log (key prompts and decisions)
 
